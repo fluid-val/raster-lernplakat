@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Raster – Lernseite</title>
+<style>
+:root{--bg:#e6e6ea;--paper:#fafafc;--soft:#eeeef3;--ink:#1d1d24;--mut:#5d5d69;--line:#d2d2db;--aufl:#2560b8;--rw:#a35a00;--zb:#1b7a43;--tw:#7a3fb0;--gut:#1b7a43;--gutb:#e3f1e7;--bad:#b5473a;--badb:#f8e6e3;--esel:#8a6a00;--eselb:#f7f0d4;--blau:#2560b8;--blaub:#dfe9f8;--Y:#c9a800;--C:#0a8fb5;--M:#c2307f}
+body.dark{--bg:#1b1c21;--paper:#25262d;--soft:#2d2e36;--ink:#e3e3ea;--mut:#a8a8b6;--line:#3d3e49;--aufl:#7fb0fa;--rw:#f0ad62;--zb:#74d093;--tw:#c9a2f5;--gut:#74d093;--gutb:#23352a;--bad:#e58d81;--badb:#3a2828;--esel:#e0c46a;--eselb:#343022;--blau:#7fb0fa;--blaub:#273650;--Y:#e3cb55;--C:#56bfdc;--M:#e07fb5;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1080px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.bar button,.opt button{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.bar button[aria-selected=true],.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1080px;margin:auto;padding:22px 16px 80px}
+.opt{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+h1{font-size:28px;line-height:1.2;margin:0}
+h2{font-size:25px;line-height:1.25;margin:34px 0 4px}
+h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+h4{font-size:16px;margin:18px 0 4px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:21px}li{margin:5px 0}
+.sub,.src{color:var(--mut)}.src{font-size:14px;margin:14px 0 0}
+section{display:none}section.on{display:block}
+.k{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;margin:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}ul+.two,.lang+.two{margin-top:14px}.three+label{display:block;margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gut,.bad,.esel,.hin{border-radius:8px;padding:12px 16px}
+.gut{background:var(--gutb)}.bad{background:var(--badb)}.esel{background:var(--eselb);margin:16px 0 0}
+.gut>b{color:var(--gut)}.bad>b{color:var(--bad)}.esel>b{color:var(--esel)}
+.gut>b,.bad>b,.esel>b,.hin>b{display:block;font-size:15px}
+.hin{border:1.5px solid var(--line);margin:16px 0 0}.hin>b{color:var(--mut)}
+.satz{font-size:19px;margin:2px 0 14px}
+canvas,svg{display:block;max-width:100%;height:auto}
+canvas{width:100%;border-radius:6px}
+figure{margin:0}figcaption{font-size:15px;color:var(--mut);margin-top:6px}
+.leg{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin:5px 0 14px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-weight:400}
+tbody tr:last-child>*{border-bottom:0}
+th{font-weight:600}thead th{font-size:17px}tbody th{color:var(--mut);font-size:15px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;flex:none}
+.defs{display:grid;gap:12px}.defs>div{display:flex;gap:12px}.defs b{display:block}
+.a{color:var(--aufl)}.r{color:var(--rw)}.z{color:var(--zb)}.t{color:var(--tw)}
+.m{font-size:19px;line-height:1.9}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.35;margin:0 4px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px 3px}.fr>span:last-child{padding:4px 6px 0}
+.rt{white-space:nowrap}.rt>span{display:inline-block;line-height:1;border-top:1.5px solid currentColor;padding:1px 3px 0;margin-left:-1px}
+.br{font-size:2em;font-weight:200;vertical-align:middle;line-height:1}sup{font-size:.68em;line-height:0}
+.erg{font-weight:600;color:var(--gut)}
+.auf{padding:20px 0;border-bottom:1px solid var(--line)}.auf:last-child{border:0;padding-bottom:0}
+.auf p:first-of-type{margin-top:0}
+a{color:var(--blau)}
+input[type=range]{width:100%;height:32px;accent-color:var(--blau);margin:8px 0 0}
+.mat{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:270px}
+.mat span{aspect-ratio:1;display:grid;place-items:center;background:#e9e9ee;color:#1d1d24;font-size:17px;border-radius:2px}
+.mat span.on{background:#3f4250;color:#fff}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flow>div{position:relative;background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px}
+.flow b{display:block;font-size:17px}
+.flow>div:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:9px;height:9px;border:solid var(--mut);border-width:2px 2px 0 0;transform:translate(-2px,-50%) rotate(45deg);z-index:1}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.mod h3{display:flex;gap:10px;align-items:center}
+.q{border-bottom:1px solid var(--line);padding:14px 0}.q p{font-weight:600;margin:0 0 8px}
+.q button{display:block;width:100%;text-align:left;font:inherit;color:var(--blau);background:var(--blaub);border:0;border-radius:8px;padding:11px 15px;cursor:pointer}
+.q button.offen{color:var(--ink);background:var(--soft)}
+body.kurz .lang{display:none}
+.wt{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.wt b{font-weight:600}
+:focus-visible{outline:2px solid var(--blau);outline-offset:2px}
+@media(max-width:760px){
+ .k{padding:18px 16px}.two,.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}
+ .flow{grid-template-columns:1fr}.flow>div:not(:last-child)::after{right:50%;top:auto;bottom:-9px;transform:rotate(135deg)}
+ .mod{grid-template-columns:1fr;gap:12px}.mod canvas{max-width:220px}
+ .bar button{font-size:14px;padding:5px 9px}.m{font-size:16.5px}
+ .ftab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.ftab tr:last-child{border:0}.ftab th,.ftab td{display:block;border:0;padding:2px 0}.ftab .m{white-space:nowrap}
+ .reg{grid-template-columns:repeat(3,1fr);gap:8px}
+ .vgl thead{display:none}.vgl tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.vgl tr:last-child{border:0}.vgl th,.vgl td{display:block;border:0;padding:2px 0}
+ .vgl td::before{content:attr(data-r);display:inline-block;width:44px;font-weight:600}
+ .wt{grid-template-columns:1fr;gap:0}.wt span{margin-bottom:10px}
+}
+@media print{.bar,.opt{display:none}section{display:block}.k{break-inside:avoid}body,body.dark{--bg:#fff;--paper:#fff;--soft:#f3f3f6;--ink:#111;--mut:#555;--line:#ccc;--gutb:#eef7f0;--gut:#1b7a43;--badb:#fdf1ef;--bad:#b5473a;--eselb:#faf6e3;--esel:#8a6a00;--aufl:#2560b8;--rw:#a35a00;--zb:#1b7a43;--tw:#7a3fb0;color-scheme:light;font-size:13px}}
+</style>
+</head>
+<body class="dark kurz">
+<nav class="bar"><div role="tablist" id="tabs"></div></nav>
+<main>
+<h1>Raster</h1>
+<div class="opt"><button id="bK" aria-pressed="true">Kurz</button><button id="bL" aria-pressed="false">Ausführlich</button><button id="bH">Hell</button></div>
+<div id="app"></div>
+</main>
+<script>
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,rt=x=>`<span class="rt">√<span>${x}</span></span>`;
+const A=x=>`<span class="a">${x}</span>`,R=x=>`<span class="r">${x}</span>`,Z=x=>`<span class="z">${x}</span>`,T=x=>`<span class="t">${x}</span>`;
+const q=x=>`<span class="br">(</span>${x}<span class="br">)</span><sup>2</sup>`;
+const AU=A('Auflösung'),RW=R('Rasterweite'),TW=T('Tonwertstufen'),ZB=Z('Zellenbreite');
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const gut=a=>`<div class="gut"><b>Vorteile</b>${ul(a)}</div>`,bad=a=>`<div class="bad"><b>Nachteile</b>${ul(a)}</div>`;
+const esel=x=>`<div class="esel"><b>Merken</b>${x}</div>`,hin=x=>`<div class="hin"><b>So schreibst du es hin</b>${x}</div>`;
+const src=x=>`<p class="src">Quelle: ${x}</p>`;
+const RB='https://fluid-val.github.io/raster-rechenblatt/#';
+
+// ---------- 1 Grundlagen ----------
+function zellen(){let s='',p=22,x0=22,y0=22;
+ const on=(c,r)=>c>1&&c<6&&r>1&&r<6&&!((c==2||c==5)&&(r==2||r==5));
+ for(let z=0;z<2;z++)for(let r=0;r<8;r++)for(let c=0;c<8;c++)s+=`<rect x="${x0+(z*8+c)*p}" y="${y0+r*p}" width="${p}" height="${p}" fill="${on(c,r)?'#33353f':'#e9e9ee'}" stroke="#a9a9b5" stroke-width=".8"/>`;
+ const b=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#2560b8"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${n}</text>`;
+ s+=`<rect x="${x0}" y="${y0}" width="${8*p}" height="${8*p}" fill="none" stroke="var(--rw)" stroke-width="4"/><rect x="${x0+8*p}" y="${y0}" width="${8*p}" height="${8*p}" fill="none" stroke="var(--mut)" stroke-width="2"/>`;
+ s+=`<rect x="${x0+p}" y="${y0+p}" width="${p}" height="${p}" fill="none" stroke="#2560b8" stroke-width="3"/>`+b(1,x0+p/2+1,y0+p/2+1);
+ s+=`<rect x="${x0+3*p}" y="${y0+3*p}" width="${p}" height="${p}" fill="#f0ad62" stroke="#fff"/>`+b(2,x0+3*p-30,y0+3*p+11)+`<path d="M${x0+3*p-18} ${y0+3*p+11}h16" stroke="#2560b8" stroke-width="2.5"/>`;
+ s+=`<circle cx="${x0+12*p}" cy="${y0+4*p}" r="${p*2.5}" fill="none" stroke="#2560b8" stroke-width="2.5"/>`+b(3,x0+14.2*p,y0+2.1*p);
+ s+=b(4,x0+8*p-18,y0+8*p-18);
+ const y=y0+8*p+26;s+=`<path d="M${x0+4*p} ${y-7}v14M${x0+12*p} ${y-7}v14M${x0+4*p} ${y}h${8*p}" stroke="var(--ink)" stroke-width="2" fill="none"/>`+b(5,x0+8*p,y);
+ return `<svg viewBox="0 0 396 242" width="520" role="img" aria-label="Zwei Rasterzellen mit je einem Rasterpunkt, Nummern 1 bis 5">${s}</svg>`}
+const def=(n,b,t)=>`<div><span class="num">${n}</span><span><b>${b}</b>${t}</span></div>`;
+const grund=`<h2>Grundlagen</h2>
+<div class="k"><h3>Warum rastert man?</h3>
+<p class="satz">Eine Druckmaschine kann nur Farbe oder keine Farbe. Grau gibt es nicht. Viele kleine Punkte täuschen dem Auge Helligkeiten vor.</p>
+<canvas id="cW" width="1000" height="130" role="img" aria-label="Echter Grauverlauf oben, gerastert aus schwarzen Punkten unten"></canvas>
+<p class="sub">Oben echter Grauverlauf (nur auf dem Monitor). Unten derselbe Verlauf aus reinem Schwarz und Weiß.</p>
+${src('AB_Raster_AM_FM_Hybrid S. 1, Raster_Grundlagen S. 1')}</div>
+<div class="k"><h3>Rel, Dot, Rasterpunkt, Rasterzelle</h3><div class="two"><div>${zellen()}</div><div class="defs">
+${def(1,'Rel','Die kleinste Einheit, die man belichten kann. Ein Kästchen.')}
+${def(2,'Dot','Ein belichtetes Rel.')}
+${def(3,'Rasterpunkt','Die belichtete Stelle einer Rasterzelle. Er besteht aus vielen Dots.')}
+${def(4,'Rasterzelle','Das ganze Quadrat aus Rels. Der Rasterpunkt sitzt darin und kann nie größer sein.')}
+${def(5,'Rasterkonstante','Abstand von Punktmitte zu Punktmitte. Genauso lang wie eine Zelle breit ist.')}
+</div></div>
+${esel('Rel = Kästchen. Dot = Kästchen, das belichtet ist. Viele Dots = Rasterpunkt.')}
+${src('AB_Rasterberechnung S. 1 und 2, Raster_Grundlagen S. 2')}</div>
+<div class="k"><h3>Auflösung und Rasterweite</h3><div class="two">
+<div><b class="a">Auflösung</b><p>Wie viele <b>Rels</b> auf 1 Inch oder 1 cm passen.<br>Einheit: dpi oder dpcm</p></div>
+<div><b class="r">Rasterweite</b><p>Wie viele <b>Rasterzellen</b> auf 1 Inch oder 1 cm passen.<br>Einheit: lpi oder l/cm. „60er Raster“ = 60 l/cm</p></div></div>
+<div class="lang"><h4>Wie hängt das zusammen?</h4><p>Teilst du die Rels pro Inch durch die Zellen pro Inch, weißt du, wie viele Rels eine Zelle breit ist. Je mehr Rels in einer Zelle sind, desto mehr Helligkeiten sind möglich.</p></div>
+${src('AB_Rasterberechnung S. 1')}</div>
+<div class="k"><h3>Formel für die Rasterzelle</h3>
+<p class="m">m = n = ${fr(A('A [dpi]'),'2,54 · '+R('R [l/cm]'))}</p>
+<p class="m">${T('N')} = m · n + 1</p>
+${ul(['m = Spalten, n = Zeilen: So viele Rels ist die Zelle breit und hoch.',A('A')+' = Belichterauflösung in dpi',R('R')+' = Rasterfeinheit (Rasterweite) in Linien pro cm',T('N')+' = Anzahl der darstellbaren Tonwerte','2,54 steht da, weil 1 Inch = 2,54 cm ist.','+ 1 steht für Weiß: kein einziges Rel belichtet.'])}
+<h4>Beispiel: Auflösungsberechnung mit 1524 dpi</h4>
+<table class="ftab"><tbody>
+<tr><th>60er Raster</th><td>1524 : (2,54 · 60) = <b>10</b> Rels breit<br>10 · 10 + 1 = <span class="erg">101 Tonwerte</span></td></tr>
+<tr><th>120er Raster</th><td>1524 : (2,54 · 120) = <b>5</b> Rels breit<br>5 · 5 + 1 = <span class="erg">26 Tonwerte</span></td></tr>
+<tr><th>120er Raster, 4 Zellen zusammen</th><td>4 · 5 · 5 + 1 = <span class="erg">101 Tonwerte</span></td></tr></tbody></table>
+${esel('Feineres Raster = kleinere Zelle = weniger Tonwerte. Lösung: 4 Zellen zusammenrechnen.')}
+${src('Raster_Grundlagen S. 4 und 5')}</div>`;
+
+// ---------- 2 AM FM XM ----------
+const strip=(id,l)=>`<canvas id="${id}" width="1000" height="120" role="img" aria-label="${l}"></canvas><div class="leg"><span>Tiefen (dunkel)</span><span>Mitteltöne</span><span>Lichter (hell)</span></div>`;
+const vz=(r,a,f,x)=>`<tr><th>${r}</th><td data-r="AM">${a}</td><td data-r="FM">${f}</td><td data-r="XM">${x}</td></tr>`;
+const arten=`<h2>AM, FM und XM</h2>
+<div class="k"><h3>Der Unterschied auf einen Blick</h3>
+<div class="three reg"><figure><canvas id="rA" width="300" height="300" role="img" aria-label="AM-Raster"></canvas><figcaption><b>AM</b>: Punkte werden größer</figcaption></figure>
+<figure><canvas id="rF" width="300" height="300" role="img" aria-label="FM-Raster"></canvas><figcaption><b>FM</b>: es werden mehr Punkte</figcaption></figure>
+<figure><canvas id="rX" width="300" height="300" role="img" aria-label="XM-Raster"></canvas><figcaption><b>XM</b>: <span id="xT"></span></figcaption></figure></div>
+<label>Tonwert: <b id="tV"></b><input type="range" id="tR" min="2" max="98" value="6"></label>
+<p class="sub">Schieb den Regler. Alle drei Bilder sind immer gleich dunkel.</p>
+<table class="vgl"><thead><tr><th></th><th>AM</th><th>FM</th><th>XM (Hybrid)</th></tr></thead><tbody>
+${vz('Punktgröße','verschieden','gleich','wie AM')}
+${vz('Punktabstand','gleich','verschieden (zufällig)','wie AM, aber in Lichtern und Tiefen fehlen zufällig Punkte')}
+${vz('Rasterwinkel','ja','nein','wie AM')}
+${vz('Angabe','Rasterweite in l/cm','Punktgröße in µm, z. B. 24 µm','wie AM')}
+${vz('Moiré und Rosetten','können entstehen','nein','unter der Sichtbarkeitsgrenze')}
+${vz('Details','geringer als FM','besser als AM','hoch')}
+${vz('Papier','steht nichts auf dem Blatt','auch schlechteres Papier','nur gestrichenes (glattes) Papier')}
+</tbody></table>
+${esel('AM: Größe ändert sich. FM: Anzahl ändert sich. XM: Mitte AM, außen FM.')}</div>
+<div class="k"><h3>AM-Raster: amplitudenmoduliert</h3>${strip('sA','AM-Verlauf: gleiche Abstände, Punkte werden kleiner')}
+${ul(['Punktabstände <b>gleich</b>','Punktgrößen <b>verschieden</b>: je dunkler, desto größer','Punkte stehen in <b>Winkeln</b>'])}
+<p class="lang">Amplitude heißt hier Punktgröße. Die Frequenz, also der Abstand, bleibt gleich. Geändert („moduliert“) wird nur die Größe. AM passt gut zu Belichtern mit sehr hoher Auflösung (etwa 2500 dpi). Bei geringer Auflösung gehen Tonwerte oder Details verloren.</p>
+<div class="two">${gut(['Geringerer Tonwertzuwachs','Gleichmäßig in den Mitteltönen bei technischen Rastern','Höhere Prozesssicherheit: ISO-Norm und PSO beziehen sich auf AM'])}${bad(['Moiré und Rosetten beim Übereinanderdruck','Geringere Detailtreue als FM'])}</div>
+${hin('Beim AM-Raster haben die Rasterpunkte gleiche Abstände, aber verschiedene Größen. Je höher der Tonwert, desto größer der Punkt.')}
+${src('AB_Raster_AM_FM_Hybrid S. 1, Raster_Grundlagen S. 10')}</div>
+<div class="k"><h3>FM-Raster: frequenzmoduliert</h3>${strip('sF','FM-Verlauf: gleich große Punkte, es werden weniger')}
+${ul(['Punktabstände <b>verschieden</b>','Punktgrößen <b>gleich</b>: je dunkler, desto mehr Punkte','<b>Keine</b> Winkel und keine Rasterweite','Anderer Name: <b>stochastischer Raster</b>, weil die Punkte „zufällig“ verteilt werden'])}
+<p class="lang">Frequenz heißt hier: wie oft ein Punkt kommt. Wird es dunkler, kommen mehr Punkte dazu, bis sie sich berühren und zusammenwachsen. „FM-Raster 24 µm“ bedeutet: Jeder Punkt ist 24 µm groß.</p>
+<div class="two">${gut(['Kein Moiré, keine Rosetten','Plastisches, fotorealistisches Ergebnis, auch auf schlechterem Papier','Bessere Details als AM'])}${bad(['Technische Raster lassen sich schlecht gleichmäßig darstellen','Gleicher Auftrag mit neu gerechneten Platten ist schwer zu wiederholen'])}</div>
+${hin('Beim FM-Raster sind alle Rasterpunkte gleich groß, aber ihre Abstände sind verschieden. Je höher der Tonwert, desto mehr Punkte werden gesetzt.')}
+${src('AB_Raster_AM_FM_Hybrid S. 2')}</div>
+<div class="k"><h3>XM-Raster: Hybrid aus AM und FM</h3>${strip('sX','XM-Verlauf: in der Mitte AM, außen fehlen zufällig Punkte')}
+${ul(['<b>Mitteltöne</b>: normales AM-Raster','<b>Lichter und Tiefen</b>: geht fließend in FM über','Grenze ist ein <b>Schwellenwert</b>, z. B. 10 % und 90 %','Darunter und darüber werden zufällig Punkte weggelassen. Das sind die <b>Defektstellen</b>.'])}
+<p class="lang">In ganz hellen Stellen wären AM-Punkte so klein, dass sie nicht mehr sicher drucken. XM macht die Punkte deshalb nicht kleiner, sondern lässt einige weg. In ganz dunklen Stellen passiert dasselbe mit den weißen Löchern.</p>
+<div class="two">${gut(['Hohe Detailzeichnung für technische Produkte','Moiré und Rosetten unter der Sichtbarkeitsgrenze','Lichter und Tiefen drucken stabil, weil Spitzpunkte vermieden werden','Flächen in Lichtern und Tiefen wirken glatt'])}${bad(['Nicht auf allen Bedruckstoffen einsetzbar','Gestrichene Oberfläche notwendig'])}</div>
+${hin('Der XM-Raster ist eine Kombination aus AM und FM. In den Mitteltönen ist er ein AM-Raster, in den Lichtern und Tiefen wird er zum FM-Raster. So verbindet er die Vorteile von beiden.')}
+${src('AB_Raster_AM_FM_Hybrid S. 3')}</div>
+<div class="k"><h3>Schwere Wörter einfach</h3><div class="wt">
+<b>Tonwert</b><span>Wie dunkel eine Stelle ist, in Prozent.</span>
+<b>Lichter / Tiefen</b><span>Helle Stellen / dunkle Stellen im Bild.</span>
+<b>Tonwertzuwachs</b><span>Punkte werden beim Drucken größer als geplant. Das Bild wird dunkler.</span>
+<b>Moiré</b><span>Störendes Muster, wenn sich mehrere Raster überlagern.</span>
+<b>Rosette</b><span>Kleines Kreismuster aus den Punkten der vier Farben.</span>
+<b>Spitzpunkt</b><span>Winziger Punkt in sehr hellen Stellen, der leicht wegbricht.</span>
+<b>Gestrichen</b><span>Papier mit glatter Beschichtung.</span>
+<b>Stochastisch</b><span>Zufällig.</span></div>
+<p class="src">Diese Worterklärungen sind von mir, sie stehen so nicht auf dem Blatt.</p></div>`;
+
+// ---------- 3 Winkel ----------
+const W=[['Yellow',0,'Y'],['Cyan',15,'C'],['Schwarz',45,'K'],['Magenta',75,'M']];
+function faecher(){const ox=40,oy=300,L=235;let s=`<path d="M${ox} ${oy-L}A${L} ${L} 0 0 1 ${ox+L} ${oy}" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="M${ox} ${oy}V${oy-L}" stroke="var(--line)" stroke-width="1.5"/>`;
+ for(const [n,g,k] of W){const a=g*Math.PI/180,c=k=='K'?'var(--ink)':`var(--${k})`;
+  s+=`<path d="M${ox} ${oy}L${ox+L*Math.cos(a)} ${oy-L*Math.sin(a)}" stroke="${c}" stroke-width="6" stroke-linecap="round"/><text x="${ox+(L+12)*Math.cos(a)}" y="${oy-(L+12)*Math.sin(a)+6}" font-size="18" font-weight="600" fill="${c}">${g}° ${n}</text>`}
+ return `<svg viewBox="0 0 420 320" width="460" role="img" aria-label="Winkel: Yellow 0 Grad, Cyan 15, Schwarz 45, Magenta 75">${s}</svg>`}
+const winkel=`<h2>Rasterwinkelung</h2>
+<div class="k"><div class="two"><div>${faecher()}</div><div><h3>Welche Farbe hat welchen Winkel?</h3>
+<table><tbody>${W.map(([n,g,k])=>`<tr><td><b style="color:${k=='K'?'var(--ink)':`var(--${k})`}">${n}</b></td><td><b>${g}°</b></td></tr>`).join('')}</tbody></table>
+${esel('Y 0, C 15, K 45, M 75. Ab Cyan immer + 30.')}</div></div>
+${src('AB_Raster_AM_FM_Hybrid S. 1')}</div>
+<div class="k"><h3>So sehen die vier Raster aus</h3><div class="four">${W.map(([n,g,k])=>`<figure><canvas id="w${k}" width="240" height="240" role="img" aria-label="${n} Raster, ${g} Grad"></canvas><figcaption>${n}, ${g}°</figcaption></figure>`).join('')}</div></div>
+<div class="k"><h3>Warum dreht man die Raster?</h3>
+<p class="satz">Im Druck liegen vier Raster übereinander. Stehen sie fast gleich, entsteht ein störendes Muster: Moiré.</p>
+<div class="two"><figure><canvas id="m1" width="500" height="300" role="img" aria-label="Moiré bei 5 Grad Abstand"></canvas><figcaption>Nur 5° Abstand: Moiré, große Flecken</figcaption></figure>
+<figure><canvas id="m2" width="500" height="300" role="img" aria-label="Kein störendes Muster bei 30 Grad Abstand"></canvas><figcaption>30° Abstand: ruhig, nur kleine Rosetten</figcaption></figure></div>
+${ul(['Abstand der Winkel: jeweils <b>30°</b> (C, K, M). Nur Yellow liegt 15° neben Cyan.','Winkel gibt es bei <b>AM</b> und <b>XM</b>, bei <b>FM nicht</b>','Der RIP stellt die Punkte in den richtigen Winkel','0° und 45° kann der RIP problemlos erzeugen'])}
+<div class="lang"><h4>Warum hat Yellow nur 15° Abstand zu Cyan?</h4><p>Für vier Farben mit je 30° reicht der Platz nicht, denn nach 90° sieht ein Raster wieder gleich aus. Yellow ist die hellste Farbe, da fällt es am wenigsten auf. Schwarz fällt am meisten auf und bekommt 45°, weil das Auge diesen Winkel am wenigsten bemerkt. (Allgemeinwissen, steht nicht auf dem Blatt.)</p></div>
+${hin('Die Raster der vier Farben werden in verschiedenen Winkeln gedruckt, damit beim Übereinanderdruck kein störendes Moiré entsteht.')}
+${src('AB_Raster_AM_FM_Hybrid S. 1 und 2, Raster_Grundlagen S. 8 und 9, Belichter_AULL S. 129')}</div>`;
+
+// ---------- 4 Rechnen ----------
+const auf=(t,g,f,z,e,id)=>`<div class="auf"><h3>${t}</h3><p>${g}</p><p class="m">${f}</p>${z.map(x=>`<div class="m">${x}</div>`).join('')}<p class="m erg">${e}</p><a href="${RB+id}">Jeder Schritt einzeln im Rechenblatt</a></div>`;
+const rechnen=`<h2>Rechnen mit Rastern</h2>
+<div class="k"><h3>Die drei Hauptformeln</h3>
+<table class="ftab"><tbody><tr><th>Gesucht: Tonwertstufen</th><td class="m">${TW} = ${q(fr(AU,RW))} + 1</td></tr>
+<tr><th>Gesucht: Rasterweite</th><td class="m">${RW} = ${fr(AU,rt(TW))}</td></tr>
+<tr><th>Gesucht: Auflösung</th><td class="m">${AU} = ${RW} · ${rt(TW)}</td></tr></tbody></table>
+<div class="bad" style="margin-top:16px"><b>Zwei Regeln, sonst ist es falsch</b>${ul(['<b>Gleiche Einheiten!</b> Beides pro Inch oder beides pro cm. Von cm zu Inch: <b>mal 2,54</b>. Von Inch zu cm: <b>geteilt durch 2,54</b>.','<b>Sofort runden!</b> Das Ergebnis vom Teilen oder von der Wurzel auf eine ganze Zahl runden, dann erst weiterrechnen.'])}</div>
+<p class="lang">Auf dem Formelblatt steht unter der Wurzel „Tonwertstufen − 1“. Bei euren Aufgaben kommt nach dem Runden dasselbe heraus.</p>
+${src('AB_Rasterberechnung S. 3, Formeln_Raster')}</div>
+<div class="k"><p>Von jeder Aufgabenart eine, mit den Zahlen von euren Blättern. Alle Aufgaben in kleinen Schritten stehen im <a href="${RB}basis">Rechenblatt</a>.</p>
+${auf('Tonwertstufen ausrechnen','2400 dpi, 60er Raster. Wie viele Tonwertstufen?',`${TW} = ${q(fr(AU,RW))} + 1`,['60 l/cm · 2,54 = '+R('152,4 lpi'),`${A('2400')} : ${R('152,4')} = 15,74… ≈ ${Z('16')}`,`${Z('16')} · ${Z('16')} + 1`],'257 Tonwertstufen','b2-6a')}
+${auf('Rasterweite ausrechnen','1800 dpi, rund 120 Tonwertstufen. Welche Rasterweite?',`${RW} = ${fr(AU,rt(TW))}`,[`${rt(T('120'))} = 10,95… ≈ ${Z('11')}`,`${A('1800')} : ${Z('11')} = 163,6…`],'rund 164 lpi','b2-7')}
+${auf('Auflösung ausrechnen','80er Raster, rund 200 Tonwertstufen. Welche Auflösung?',`${AU} = ${RW} · ${rt(TW)}`,[`${rt(T('200'))} = 14,14… ≈ ${Z('14')}`,`${R('80')} · ${Z('14')} = ${A('1120 dpcm')}`,'1120 · 2,54 = 2844,8'],'1120 dpcm, das sind rund 2845 dpi','b2-8')}
+${auf('Auflösung mit Bit-Angabe','8 Bit pro Kanal, 70 l/cm. Welche Auflösung in dpi?',`${AU} = ${RW} · ${rt('Tonwertstufen − 1')}`,['8 Bit = 2<sup>8</sup> = '+T('256')+' Stufen',`70 · 2,54 = 177,8 ≈ ${R('178 lpi')}`,`${rt('256 − 1')} = 15,96… ≈ ${Z('16')}`,`${R('178')} · ${Z('16')}`],'2848 dpi','b2-4')}
+${auf('Wie viele Rels ist die Zelle breit?','1800 dpi, 110 lpi.',`${ZB} = ${fr(AU,RW)}`,[`${A('1800')} : ${R('110')} = 16,36…`],'16 Rels breit und 16 Rels hoch','b2-9')}
+${auf('Wie viele Rels hat die ganze Zelle?','1000 dpcm, 60 l/cm.',`Rels = ${q(fr(AU,RW))}`,[`${A('1000')} : ${R('60')} = 16,66… ≈ ${Z('17')}`,`${Z('17')} · ${Z('17')}`],'289 Rels','b2-10')}
+${auf('Rasterkonstante','40 l/cm. Wie groß ist die Rasterkonstante in mm?',`k = ${fr('10 mm',R('Rasterweite [l/cm]'))}`,[`10 : ${R('40')}`],'0,25 mm','b2-2')}
+${auf('Fläche der Rasterzelle','40 l/cm. Welche Fläche hat die Zelle?','Fläche = k · k',['0,25 · 0,25'],'0,0625 mm²','b2-3')}
+${auf('Fläche des Rasterpunkts','40 l/cm, Flächendeckung 30 %. Welche Fläche hat der Punkt?',`Fläche = Zelle · ${fr('Prozent','100')}`,['0,0625 · 30 : 100'],'0,01875 mm²','b2-5')}
+${auf('Seitenlänge in µm','60er Raster.',`Länge = ${fr('10 000 µm',R('Rasterweite [l/cm]'))}`,[`10 000 : ${R('60')} = 166,6…`],'rund 167 µm','b2-11')}
+<p class="sub">Zur letzten Aufgabe: Auf dem Blatt steht „Seitenlänge des Rel“. Die Formel rechnet aber die Breite der ganzen Rasterzelle aus. Rechne sie so, wie sie auf dem Blatt steht.</p>
+${src('AB_Rasterberechnung S. 2 bis 4')}</div>`;
+
+// ---------- 5 RIP ----------
+const mod=(n,t,kurz,l,id,al)=>`<div class="mod"><div><h3><span class="num">${n}</span>${t}</h3><p>${kurz}</p>${ul(l)}</div><canvas id="${id}" width="320" height="220" role="img" aria-label="${al}"></canvas></div>`;
+const rip=`<h2>RIP und Bitmap</h2>
+<div class="k"><h3>Was ist ein RIP?</h3>
+<p class="satz"><b>R</b>aster <b>I</b>mage <b>P</b>rocessor. Ein Rechner, der Text, Bilder und Grafiken in eine <b>Bitmap</b> umrechnet. Nur damit kann der Belichter arbeiten.</p>
+<div class="flow"><div><b>PDF</b>Seiten mit Text, Bild, Grafik</div><div><b>RIP</b>rechnet alles in Punkte um</div><div><b>Bitmap</b>nur 1 und 0, eine pro Farbe</div><div><b>Belichter</b>Laser schreibt die Druckplatte</div></div>
+<div class="two" style="margin-top:18px"><div><h4>Das braucht der RIP</h4>${ul(['<b>Inhaltsdaten</b>: PDF- oder PostScript-Seiten','<b>Steuerdaten</b>: wo Seiten und Kontrollelemente hinkommen'])}</div>
+<div><h4>Das macht der RIP</h4>${ul(['Text, Bild und Grafik in eine Bitmap umrechnen','Farben trennen in C, M, Y, K (Farbseparation)','Raster zuordnen und in den richtigen Winkel stellen','Trapping (Überfüllung)','OPI: grobe Bilder gegen feine Originale tauschen'])}</div></div>
+<p class="lang">Überfüllung heißt: Farben überlappen am Rand ein kleines Stück, damit kein weißer Spalt entsteht. In Laser- und Tintenstrahldruckern ist der RIP schon eingebaut.</p>
+${src('RIP_Belichter S. 1, 2, 9 und 10, Belichter_AULL S. 129')}</div>
+<div class="k"><h3>Die 3 Module im RIP</h3><p class="sub">Ziel: aus Halbton-, Strich- und Textvorlagen eine 1-Bit-Bitmap machen, also reines Schwarz und Weiß.</p>
+${mod(1,'Interpreter','Er <b>liest</b> die Datei und zerlegt sie in einfache Formen.',['liest die PS- oder PDF-Datei','sucht nach Schlüsselwörtern (parsen)','rechnet Pixelbilder auf die Ausgabeauflösung um','zerlegt Grafiken in Linien, Dreiecke und Polygone','erstellt daraus die <b>Display List</b>'],'mo1','Form in Dreiecke zerlegt')}
+${mod(2,'Rendern','Er <b>macht Pixel</b> aus den Formen und füllt sie mit Farbe.',['trennt die Farben, falls nötig (separieren)','wandelt Farben um (Farbkonversion)','macht aus den Formen Pixeldaten','füllt die Formen'],'mo2','Form aus grauen Pixeln')}
+${mod(3,'Screening (Halftoning)','Er <b>rastert</b>: Aus Grau werden schwarze Punkte.',['wandelt die Grauwerte in reines Schwarz und Weiß um'],'mo3','Form aus Rasterpunkten')}
+${esel('1. Interpreter = lesen. 2. Rendern = Pixel machen. 3. Screening = rastern.')}
+${src('Raster_Grundlagen S. 3')}</div>
+<div class="k"><h3>Wie entsteht die Bitmap-Datei?</h3>
+<p class="satz">Bit = 1 oder 0. Map = Landkarte. Die Bitmap ist eine Karte, auf der für jedes Rel steht: <b>1 = Laser an</b>, <b>0 = Laser aus</b>.</p>
+<ol><li>Jedes Rel in der Zelle hat eine feste Zahl, den <b>Schwellwert</b>.</li><li>Der RIP vergleicht den <b>Tonwert</b> vom Bild mit dieser Zahl.</li><li>Tonwert <b>größer oder gleich</b>: 1, belichten. Kleiner: 0, nicht belichten.</li><li>So geht es Zelle für Zelle über die ganze Druckform.</li><li>Für jede Farbe entsteht eine eigene Bitmap.</li></ol>
+<h4>Probier es aus</h4>
+<label>Tonwert: <b id="bV"></b><input type="range" id="bR" min="0" max="25" value="8"></label>
+<div class="two" style="margin-top:14px"><div><p><b>Schwellwerte der Rasterzelle</b></p><div class="mat" id="mS"></div></div><div><p><b>Bitmap, die daraus entsteht</b></p><div class="mat" id="mB"></div></div></div>
+<p id="bT"></p>
+<div class="lang"><h4>Warum überhaupt eine Bitmap?</h4><p>Druckmaschine und Belichter kennen keine Halbtöne, nur Farbe oder keine Farbe. Der Belichter kann auch keine verschieden großen Punkte schreiben. Deshalb wird jeder Rasterpunkt aus gleich großen Dots zusammengesetzt, Zeile für Zeile.</p>
+<h4>Wo gehen Tonwerte verloren?</h4><p>Ein 8-Bit-Bild hat 256 Tonwerte. Kann die Zelle weniger darstellen, muss der RIP umrechnen. Dann fallen Tonwerte weg. Die Anordnung der Schwellwerte bestimmt außerdem die Form des Rasterpunkts.</p></div>
+${hin('Der RIP vergleicht den Tonwert an jeder Stelle mit dem Schwellwert in der Rasterzelle. Ist der Tonwert größer oder gleich, wird das Rel belichtet (1), sonst nicht (0). Das Ergebnis ist die Bitmap-Datei.')}
+${src('Raster_Grundlagen S. 4 und 7, Belichter_AULL S. 129, RIP_Belichter S. 5')}</div>`;
+
+// ---------- 6 Abfrage ----------
+const F=[['Was ist ein Rel?','Die kleinste Einheit, die man belichten kann.'],
+['Was ist ein Dot?','Ein belichtetes Rel.'],
+['Was ist der Unterschied zwischen Rasterpunkt und Rasterzelle?','Die Rasterzelle ist das ganze Quadrat aus Rels. Der Rasterpunkt ist nur die belichtete Stelle darin.'],
+['Warum muss man im Druck rastern?','Die Druckmaschine kann nur Farbe oder keine Farbe drucken. Das Raster täuscht dem Auge Helligkeiten vor.'],
+['Was ist ein AM-Raster?','Amplitudenmoduliert: Abstände gleich, Punktgrößen verschieden. Je dunkler, desto größer der Punkt.'],
+['Vorteile und Nachteile vom AM-Raster?','<b>Plus:</b> geringerer Tonwertzuwachs, gleichmäßige Mitteltöne, hohe Prozesssicherheit (ISO/PSO).<br><b>Minus:</b> Moiré und Rosetten, weniger Details als FM.'],
+['Was ist ein FM-Raster?','Frequenzmoduliert: Punktgrößen gleich, Abstände verschieden. Je dunkler, desto mehr Punkte. Heißt auch stochastischer Raster.'],
+['Vorteile und Nachteile vom FM-Raster?','<b>Plus:</b> kein Moiré, keine Rosetten, fotorealistisch auch auf schlechterem Papier, bessere Details.<br><b>Minus:</b> technische Raster nicht gleichmäßig, gleicher Auftrag mit neuen Platten schwer wiederholbar.'],
+['Was ist ein XM-Raster?','Hybrid aus AM und FM: Mitteltöne AM, Lichter und Tiefen FM. Ab einem Schwellenwert (z. B. 10 % und 90 %) werden zufällig Punkte weggelassen.'],
+['Vorteile und Nachteile vom XM-Raster?','<b>Plus:</b> hohe Detailzeichnung, Moiré nicht sichtbar, Lichter und Tiefen stabil und glatt.<br><b>Minus:</b> nicht auf jedem Bedruckstoff, braucht gestrichene Oberfläche.'],
+['Wie heißen die vier Rasterwinkel?','Yellow 0°, Cyan 15°, Schwarz 45°, Magenta 75°.'],
+['Warum werden die Raster gewinkelt?','Damit beim Übereinanderdruck kein störendes Moiré entsteht.'],
+['Was macht ein RIP?','Er rechnet Text, Bilder und Grafiken in eine Bitmap um, mit der der Belichter arbeiten kann.'],
+['Wie heißen die 3 Module im RIP und was machen sie?','1. <b>Interpreter</b>: liest die Datei, zerlegt sie in einfache Formen, erstellt die Display List.<br>2. <b>Rendern</b>: macht daraus Pixel, trennt Farben.<br>3. <b>Screening</b>: rastert, macht aus Grau reines Schwarz und Weiß.'],
+['Wie entsteht die Bitmap-Datei?','Der RIP vergleicht den Tonwert mit dem Schwellwert von jedem Rel. Größer oder gleich: 1, belichten. Kleiner: 0, nicht belichten.'],
+['Formel für die Breite der Rasterzelle (A in dpi, R in l/cm)?',`m = n = ${fr('A','2,54 · R')}`],
+['Formel für die Tonwertstufen?',`${q(fr('Auflösung','Rasterweite'))} + 1. Vor dem Quadrieren runden!`],
+['1524 dpi, 60er Raster: Wie viele Tonwerte?','1524 : (2,54 · 60) = 10. Dann 10 · 10 + 1 = <b>101</b>.'],
+['Was tust du, wenn dpi und l/cm in einer Aufgabe stehen?','Zuerst umrechnen. l/cm mal 2,54 ergibt lpi.']];
+const abfrage=`<h2>Abfrage</h2><div class="k"><p>Erst selbst antworten, dann antippen.</p><div class="opt"><button id="qA">Alle zeigen</button><button id="qZ">Alle zudecken</button></div>
+${F.map(([f],i)=>`<div class="q"><p>${i+1}. ${f}</p><button data-i="${i}">Antwort zeigen</button></div>`).join('')}</div>`;
+
+// ---------- Seite aufbauen ----------
+const TABS=[['grundlagen','Grundlagen',grund],['arten','AM, FM, XM',arten],['winkel','Winkel',winkel],['rechnen','Rechnen',rechnen],['rip','RIP und Bitmap',rip],['abfrage','Abfrage',abfrage]];
+const $=i=>document.getElementById(i);
+$('app').innerHTML=TABS.map(([i,,h])=>`<section id="s-${i}" role="tabpanel">${h}</section>`).join('');
+$('tabs').innerHTML=TABS.map(([i,n])=>`<button role="tab" data-t="${i}">${n}</button>`).join('');
+function zeige(t){if(!TABS.some(x=>x[0]==t))t='grundlagen';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t))}
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){history.replaceState(0,'','#'+t);zeige(t);scrollTo(0,0)}};
+onhashchange=()=>zeige(location.hash.slice(1));zeige(location.hash.slice(1));
+const merk=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+function lang(l){document.body.classList.toggle('kurz',!l);$('bK').setAttribute('aria-pressed',!l);$('bL').setAttribute('aria-pressed',l);merk('rlang',l?1:0)}
+$('bK').onclick=()=>lang(false);$('bL').onclick=()=>lang(true);if(merk('rlang')=='1')lang(true);
+function hell(h){document.body.classList.toggle('dark',!h);$('bH').textContent=h?'Dunkel':'Hell';merk('rhell',h?1:0)}
+$('bH').onclick=()=>hell(document.body.classList.contains('dark'));if(merk('rhell')=='1')hell(true);
+const qb=[...document.querySelectorAll('.q button')];
+const qs=(b,o)=>{b.classList.toggle('offen',o);b.innerHTML=o?F[b.dataset.i][1]:'Antwort zeigen'};
+qb.forEach(b=>b.onclick=()=>qs(b,!b.classList.contains('offen')));
+$('qA').onclick=()=>qb.forEach(b=>qs(b,true));$('qZ').onclick=()=>qb.forEach(b=>qs(b,false));
+
+// ---------- Raster zeichnen ----------
+const PAP='#e9e9ee',TIN='#1d1d24';
+const zuf=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
+// tw(x) = Tonwert 0..1, c = Zellengröße, xm = Punkte außerhalb 10..90 % zufällig weglassen
+function am(cv,tw,c,grad,xm,tin=TIN,clear=true){const g=cv.getContext('2d'),w=cv.width,h=cv.height,a=-grad*Math.PI/180,n=Math.ceil(Math.hypot(w,h)/c)+2;
+ if(clear){g.fillStyle=PAP;g.fillRect(0,0,w,h);g.fillStyle=tin;for(let x=0;x<w;x++)if(tw(x)>.5)g.fillRect(x,0,1.5,h)}
+ for(let i=-n;i<n;i++)for(let j=-n;j<n;j++)for(const loch of [0,1]){const u=(i+loch/2)*c,v=(j+loch/2)*c,x=w/2+u*Math.cos(a)-v*Math.sin(a),y=h/2+u*Math.sin(a)+v*Math.cos(a);
+  if(x<-c||x>w+c||y<-c||y>h+c)continue;
+  let t=tw(Math.max(0,Math.min(w-1,x)));if(loch?t<=.5:t>.5)continue;if(loch)t=1-t;
+  if(xm&&t<.1){if(zuf(i,j)>t/.1)continue;t=.1}
+  g.fillStyle=loch?PAP:tin;g.beginPath();g.arc(x,y,c*Math.sqrt(t/Math.PI),0,7);g.fill()}}
+function fm(cv,tw,p){const g=cv.getContext('2d'),w=Math.ceil(cv.width/p),h=Math.ceil(cv.height/p);g.fillStyle=PAP;g.fillRect(0,0,cv.width,cv.height);g.fillStyle=TIN;
+ const f=[...Array(h+1)].map((_,y)=>[...Array(w+2)].map((_,x)=>tw(Math.min(cv.width-1,x*p))));
+ for(let y=0;y<h;y++){const s=y%2?-1:1;for(let k=0;k<w;k++){const x=s>0?k:w-1-k,v=f[y][x],o=v>.5+(zuf(x,y)-.5)*.5?1:0,e=v-o;if(o)g.fillRect(x*p,y*p,p,p);
+  const add=(X,Y,m)=>{if(X>=0&&X<w)f[Y][X]+=e*m};add(x+s,y,7/16);add(x-s,y+1,3/16);add(x,y+1,5/16);add(x+s,y+1,1/16)}}}
+const lin=x=>1-x/1000,xmk=x=>x<333?1-.1*x/333:x<667?.9-.8*(x-333)/334:.1-.1*(x-667)/333;
+am($('sA'),lin,20,15);fm($('sF'),lin,5);am($('sX'),xmk,20,15,true);
+{const c=$('cW'),g=c.getContext('2d');am(c,lin,11,45);const v=g.createLinearGradient(0,0,1000,0);v.addColorStop(0,TIN);v.addColorStop(1,PAP);g.fillStyle=v;g.fillRect(0,0,1000,60);g.fillStyle=PAP;g.fillRect(0,60,1000,8)}
+function regler(){const t=+$('tR').value/100,f=()=>t;$('tV').textContent=$('tR').value+' %';am($('rA'),f,30,45);fm($('rF'),f,6);am($('rX'),f,30,45,true);
+ $('xT').textContent=t<.1?'unter 10 %, Punkte fehlen':t>.9?'über 90 %, Löcher fehlen':'hier wie AM'}
+$('tR').oninput=regler;regler();
+const FA={Y:'#e0bf1c',C:'#1fa3cb',K:TIN,M:'#d0418c'};
+for(const [,g,k] of W)am($('w'+k),()=>.22,30,g,false,FA[k]);
+for(const [id,d] of [['m1',5],['m2',30]]){const c=$(id);am(c,()=>.3,13,15,false,FA.C);const x=c.getContext('2d');x.globalCompositeOperation='multiply';am(c,()=>.3,13,15+d,false,FA.M,false)}
+// Form für die drei Module
+const P=[[40,180],[46,110],[96,44],[170,46],[204,100],[250,92],[290,130],[282,184]];
+const weg=g=>{g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.closePath()};
+const neu=id=>{const g=$(id).getContext('2d');g.fillStyle=PAP;g.fillRect(0,0,320,220);return g};
+{let g=neu('mo1');g.strokeStyle=TIN;g.lineWidth=2.5;g.lineJoin='round';weg(g);g.fillStyle='#c5cbe0';g.fill();g.stroke();g.lineWidth=1.5;g.beginPath();for(const p of P){g.moveTo(165,135);g.lineTo(...p)}g.stroke();
+ g=neu('mo2');const p=11;for(let x=0;x<320;x+=p)for(let y=0;y<220;y+=p){weg(g);if(g.isPointInPath(x+p/2,y+p/2)){const v=Math.round(90+x*.35);g.fillStyle=`rgb(${v},${v},${v+12})`;g.fillRect(x,y,p-1,p-1)}}
+ g=neu('mo3');g.save();weg(g);g.clip();for(let i=-30;i<30;i++)for(let j=-30;j<30;j++){const c=15,x=160+(i-j)*c*.7071,y=110+(i+j)*c*.7071,t=Math.max(.08,.62-x*.0016);g.fillStyle=TIN;g.beginPath();g.arc(x,y,c*Math.sqrt(t/Math.PI),0,7);g.fill()}g.restore()}
+// Schwellwert-Matrix vom Blatt
+const SW=[23,19,11,15,24,21,7,5,9,17,12,4,1,2,13,16,8,3,6,20,25,14,10,18,22];
+function bit(){const t=+$('bR').value;$('bV').textContent=t+' von 25';
+ $('mS').innerHTML=SW.map(s=>`<span class="${t>=s?'on':''}">${s}</span>`).join('');$('mB').innerHTML=SW.map(s=>`<span class="${t>=s?'on':''}">${t>=s?1:0}</span>`).join('');
+ $('bT').innerHTML=t?`Alle Felder von 1 bis ${t} werden belichtet. Das sind ${t} von 25 Rels, also <b>${t*4} %</b>.`:'Kein Feld wird belichtet. Das ist Weiß, also das „+ 1“ in der Formel.'}
+$('bR').oninput=bit;bit();
+</script>
+</body>
+</html>
