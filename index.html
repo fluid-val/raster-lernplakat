@@ -4,21 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Raster – Lernseite</title>
+<title>Raster – Lernen</title>
 <style>
 :root{--bg:#e6e6ea;--paper:#fafafc;--soft:#eeeef3;--ink:#1d1d24;--mut:#5d5d69;--line:#d2d2db;--aufl:#2560b8;--rw:#a35a00;--zb:#1b7a43;--tw:#7a3fb0;--gut:#1b7a43;--gutb:#e3f1e7;--bad:#b5473a;--badb:#f8e6e3;--esel:#8a6a00;--eselb:#f7f0d4;--blau:#2560b8;--blaub:#dfe9f8;--Y:#c9a800;--C:#0a8fb5;--M:#c2307f}
 body.dark{--bg:#1b1c21;--paper:#25262d;--soft:#2d2e36;--ink:#e3e3ea;--mut:#a8a8b6;--line:#3d3e49;--aufl:#7fb0fa;--rw:#f0ad62;--zb:#74d093;--tw:#c9a2f5;--gut:#74d093;--gutb:#23352a;--bad:#e58d81;--badb:#3a2828;--esel:#e0c46a;--eselb:#343022;--blau:#7fb0fa;--blaub:#273650;--Y:#e3cb55;--C:#56bfdc;--M:#e07fb5;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar>div{max-width:1080px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px}
-.bar button,.opt button{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
-.bar button[aria-selected=true],.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg a{font-size:16px;font-weight:600;color:var(--mut);text-decoration:none;border-radius:7px;padding:6px 16px}
+.seg a[aria-current]{background:#c9326a;color:#fff}
+.reiter{display:flex;flex-wrap:wrap;gap:6px}
+.reiter a{font-size:15px;color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 11px}
+.reiter a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){.bar{top:-58px}.seg{width:100%}.seg a{flex:1;text-align:center}.reiter a{font-size:14px;padding:5px 9px}}
+.opt button{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 main{max-width:1080px;margin:auto;padding:22px 16px 80px}
-.opt{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.opt{display:flex;gap:6px;flex-wrap:wrap;margin:0}.k .opt{margin:12px 0 0}
 h1{font-size:28px;line-height:1.2;margin:0}
-h2{font-size:25px;line-height:1.25;margin:34px 0 4px}
+h2{font-size:25px;line-height:1.25;margin:22px 0 4px}
 h3{font-size:20px;line-height:1.3;margin:0 0 8px}
 h4{font-size:16px;margin:18px 0 4px}
 p{margin:6px 0}
@@ -75,7 +82,7 @@ body.kurz .lang{display:none}
  .k{padding:18px 16px}.two,.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}
  .flow{grid-template-columns:1fr}.flow>div:not(:last-child)::after{right:50%;top:auto;bottom:-9px;transform:rotate(135deg)}
  .mod{grid-template-columns:1fr;gap:12px}.mod canvas{max-width:220px}
- .bar button{font-size:14px;padding:5px 9px}.m{font-size:16.5px}
+.m{font-size:16.5px}
  .ftab tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.ftab tr:last-child{border:0}.ftab th,.ftab td{display:block;border:0;padding:2px 0}.ftab .m{white-space:nowrap}
  .reg{grid-template-columns:repeat(3,1fr);gap:8px}
  .vgl thead{display:none}.vgl tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.vgl tr:last-child{border:0}.vgl th,.vgl td{display:block;border:0;padding:2px 0}
@@ -86,9 +93,9 @@ body.kurz .lang{display:none}
 </style>
 </head>
 <body class="dark kurz">
-<nav class="bar"><div role="tablist" id="tabs"></div></nav>
+<nav class="bar"><div class="seg"><a href="./" aria-current="page">Lernen</a><a href="uebungen.html">Übungsblätter</a></div><div class="reiter" id="tabs"></div></nav>
 <main>
-<h1>Raster</h1>
+<h1 class="sr">Raster lernen</h1>
 <div class="opt"><button id="bK" aria-pressed="true">Kurz</button><button id="bL" aria-pressed="false">Ausführlich</button><button id="bH">Hell</button></div>
 <div id="app"></div>
 </main>
@@ -101,7 +108,6 @@ const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const gut=a=>`<div class="gut"><b>Vorteile</b>${ul(a)}</div>`,bad=a=>`<div class="bad"><b>Nachteile</b>${ul(a)}</div>`;
 const esel=x=>`<div class="esel"><b>Merken</b>${x}</div>`,hin=x=>`<div class="hin"><b>So schreibst du es hin</b>${x}</div>`;
 const src=x=>`<p class="src">Quelle: ${x}</p>`;
-const RB='https://fluid-val.github.io/raster-rechenblatt/#';
 
 // ---------- 1 Grundlagen ----------
 function zellen(){let s='',p=22,x0=22,y0=22;
@@ -140,12 +146,7 @@ ${src('AB_Rasterberechnung S. 1')}</div>
 <p class="m">m = n = ${fr(A('A [dpi]'),'2,54 · '+R('R [l/cm]'))}</p>
 <p class="m">${T('N')} = m · n + 1</p>
 ${ul(['m = Spalten, n = Zeilen: So viele Rels ist die Zelle breit und hoch.',A('A')+' = Belichterauflösung in dpi',R('R')+' = Rasterfeinheit (Rasterweite) in Linien pro cm',T('N')+' = Anzahl der darstellbaren Tonwerte','2,54 steht da, weil 1 Inch = 2,54 cm ist.','+ 1 steht für Weiß: kein einziges Rel belichtet.'])}
-<h4>Beispiel: Auflösungsberechnung mit 1524 dpi</h4>
-<table class="ftab"><tbody>
-<tr><th>60er Raster</th><td>1524 : (2,54 · 60) = <b>10</b> Rels breit<br>10 · 10 + 1 = <span class="erg">101 Tonwerte</span></td></tr>
-<tr><th>120er Raster</th><td>1524 : (2,54 · 120) = <b>5</b> Rels breit<br>5 · 5 + 1 = <span class="erg">26 Tonwerte</span></td></tr>
-<tr><th>120er Raster, 4 Zellen zusammen</th><td>4 · 5 · 5 + 1 = <span class="erg">101 Tonwerte</span></td></tr></tbody></table>
-${esel('Feineres Raster = kleinere Zelle = weniger Tonwerte. Lösung: 4 Zellen zusammenrechnen.')}
+${esel('Feineres Raster = kleinere Zelle = weniger Tonwerte.')}<p><a href="uebungen.html#blatt3">Auflösungsberechnung mit 1524 dpi: Übungsblatt 3</a></p>
 ${src('Raster_Grundlagen S. 4 und 5')}</div>`;
 
 // ---------- 2 AM FM XM ----------
@@ -218,29 +219,29 @@ ${ul(['Abstand der Winkel: jeweils <b>30°</b> (C, K, M). Nur Yellow liegt 15° 
 ${hin('Die Raster der vier Farben werden in verschiedenen Winkeln gedruckt, damit beim Übereinanderdruck kein störendes Moiré entsteht.')}
 ${src('AB_Raster_AM_FM_Hybrid S. 1 und 2, Raster_Grundlagen S. 8 und 9, Belichter_AULL S. 129')}</div>`;
 
-// ---------- 4 Rechnen ----------
-const auf=(t,g,f,z,e,id)=>`<div class="auf"><h3>${t}</h3><p>${g}</p><p class="m">${f}</p>${z.map(x=>`<div class="m">${x}</div>`).join('')}<p class="m erg">${e}</p><a href="${RB+id}">Jeder Schritt einzeln im Rechenblatt</a></div>`;
-const rechnen=`<h2>Rechnen mit Rastern</h2>
-<div class="k"><h3>Die drei Hauptformeln</h3>
-<table class="ftab"><tbody><tr><th>Gesucht: Tonwertstufen</th><td class="m">${TW} = ${q(fr(AU,RW))} + 1</td></tr>
-<tr><th>Gesucht: Rasterweite</th><td class="m">${RW} = ${fr(AU,rt(TW))}</td></tr>
-<tr><th>Gesucht: Auflösung</th><td class="m">${AU} = ${RW} · ${rt(TW)}</td></tr></tbody></table>
+// ---------- 4 Formeln ----------
+const ue=(...a)=>a.map(([t,i])=>`<a href="uebungen.html#${i}">${t}</a>`).join('<br>');
+const fz=(n,f,w,u)=>`<tr><th>${n}</th><td class="m">${f}</td><td class="sub">${w}</td><td>${u}</td></tr>`;
+const formeln=`<h2>Formeln</h2>
+<div class="k"><h3>Die drei wichtigsten</h3><table class="ftab">
+<tbody>${fz('Tonwertstufen',`${TW} = ${q(fr(AU,RW))} + 1`,'teilen, runden, hoch 2, plus 1',ue(['Blatt 1, Aufgabe 1 a)','b1-1a']))}
+${fz('Rasterweite',`${RW} = ${fr(AU,rt(TW))}`,'Wurzel, runden, teilen',ue(['Blatt 1, Aufgabe 2','b1-2']))}
+${fz('Auflösung',`${AU} = ${RW} · ${rt(TW)}`,'Wurzel, runden, malnehmen',ue(['Blatt 1, Aufgabe 3','b1-3']))}</tbody></table>
 <div class="bad" style="margin-top:16px"><b>Zwei Regeln, sonst ist es falsch</b>${ul(['<b>Gleiche Einheiten!</b> Beides pro Inch oder beides pro cm. Von cm zu Inch: <b>mal 2,54</b>. Von Inch zu cm: <b>geteilt durch 2,54</b>.','<b>Sofort runden!</b> Das Ergebnis vom Teilen oder von der Wurzel auf eine ganze Zahl runden, dann erst weiterrechnen.'])}</div>
-<p class="lang">Auf dem Formelblatt steht unter der Wurzel „Tonwertstufen − 1“. Bei euren Aufgaben kommt nach dem Runden dasselbe heraus.</p>
+<p class="lang">Auf dem Formelblatt steht unter der Wurzel „Tonwertstufen − 1“. Bei euren Aufgaben kommt nach dem Runden dasselbe heraus. Nimm die Formel, die in der Arbeit dabeisteht.</p>
 ${src('AB_Rasterberechnung S. 3, Formeln_Raster')}</div>
-<div class="k"><p>Von jeder Aufgabenart eine, mit den Zahlen von euren Blättern. Alle Aufgaben in kleinen Schritten stehen im <a href="${RB}basis">Rechenblatt</a>.</p>
-${auf('Tonwertstufen ausrechnen','2400 dpi, 60er Raster. Wie viele Tonwertstufen?',`${TW} = ${q(fr(AU,RW))} + 1`,['60 l/cm · 2,54 = '+R('152,4 lpi'),`${A('2400')} : ${R('152,4')} = 15,74… ≈ ${Z('16')}`,`${Z('16')} · ${Z('16')} + 1`],'257 Tonwertstufen','b2-6a')}
-${auf('Rasterweite ausrechnen','1800 dpi, rund 120 Tonwertstufen. Welche Rasterweite?',`${RW} = ${fr(AU,rt(TW))}`,[`${rt(T('120'))} = 10,95… ≈ ${Z('11')}`,`${A('1800')} : ${Z('11')} = 163,6…`],'rund 164 lpi','b2-7')}
-${auf('Auflösung ausrechnen','80er Raster, rund 200 Tonwertstufen. Welche Auflösung?',`${AU} = ${RW} · ${rt(TW)}`,[`${rt(T('200'))} = 14,14… ≈ ${Z('14')}`,`${R('80')} · ${Z('14')} = ${A('1120 dpcm')}`,'1120 · 2,54 = 2844,8'],'1120 dpcm, das sind rund 2845 dpi','b2-8')}
-${auf('Auflösung mit Bit-Angabe','8 Bit pro Kanal, 70 l/cm. Welche Auflösung in dpi?',`${AU} = ${RW} · ${rt('Tonwertstufen − 1')}`,['8 Bit = 2<sup>8</sup> = '+T('256')+' Stufen',`70 · 2,54 = 177,8 ≈ ${R('178 lpi')}`,`${rt('256 − 1')} = 15,96… ≈ ${Z('16')}`,`${R('178')} · ${Z('16')}`],'2848 dpi','b2-4')}
-${auf('Wie viele Rels ist die Zelle breit?','1800 dpi, 110 lpi.',`${ZB} = ${fr(AU,RW)}`,[`${A('1800')} : ${R('110')} = 16,36…`],'16 Rels breit und 16 Rels hoch','b2-9')}
-${auf('Wie viele Rels hat die ganze Zelle?','1000 dpcm, 60 l/cm.',`Rels = ${q(fr(AU,RW))}`,[`${A('1000')} : ${R('60')} = 16,66… ≈ ${Z('17')}`,`${Z('17')} · ${Z('17')}`],'289 Rels','b2-10')}
-${auf('Rasterkonstante','40 l/cm. Wie groß ist die Rasterkonstante in mm?',`k = ${fr('10 mm',R('Rasterweite [l/cm]'))}`,[`10 : ${R('40')}`],'0,25 mm','b2-2')}
-${auf('Fläche der Rasterzelle','40 l/cm. Welche Fläche hat die Zelle?','Fläche = k · k',['0,25 · 0,25'],'0,0625 mm²','b2-3')}
-${auf('Fläche des Rasterpunkts','40 l/cm, Flächendeckung 30 %. Welche Fläche hat der Punkt?',`Fläche = Zelle · ${fr('Prozent','100')}`,['0,0625 · 30 : 100'],'0,01875 mm²','b2-5')}
-${auf('Seitenlänge in µm','60er Raster.',`Länge = ${fr('10 000 µm',R('Rasterweite [l/cm]'))}`,[`10 000 : ${R('60')} = 166,6…`],'rund 167 µm','b2-11')}
-<p class="sub">Zur letzten Aufgabe: Auf dem Blatt steht „Seitenlänge des Rel“. Die Formel rechnet aber die Breite der ganzen Rasterzelle aus. Rechne sie so, wie sie auf dem Blatt steht.</p>
-${src('AB_Rasterberechnung S. 2 bis 4')}</div>`;
+<div class="k"><h3>Die anderen</h3><table class="ftab"><tbody>
+${fz('Zellenbreite in Rels',fr(AU,RW),'teilen, runden',ue(['Blatt 2, Aufgabe 9','b2-9']))}
+${fz('Rels pro Zelle',q(fr(AU,RW)),'teilen, runden, hoch 2',ue(['Blatt 2, Aufgabe 10','b2-10']))}
+${fz('Rasterkonstante k',`${fr('10 mm',R('l/cm'))} oder ${fr('25,4 mm',R('lpi'))}`,'teilen',ue(['Blatt 2, Aufgabe 2','b2-2']))}
+${fz('Fläche der Zelle','k<sup>2</sup>','k ausrechnen, hoch 2',ue(['Blatt 2, Aufgabe 3','b2-3']))}
+${fz('Fläche des Punkts',`k<sup>2</sup> · ${fr('Flächendeckung','100 %')}`,'Zellfläche mal Prozent',ue(['Blatt 2, Aufgabe 5','b2-5']))}
+${fz('Seitenlänge in µm',`${fr('10000 µm',R('l/cm'))} oder ${fr('25400 µm',R('lpi'))}`,'teilen',ue(['Blatt 2, Aufgabe 11','b2-11']))}</tbody></table>
+${src('AB_Rasterberechnung S. 2 bis 4')}</div>
+<div class="k lang"><h3>Steht im Formelblatt, aber ohne Aufgabe dazu</h3><table class="ftab"><tbody>
+<tr><th>Spotgröße</th><td class="m">${fr(`25,4 mm · ${rt('2')}`,A('Auflösung in dpi'))}</td></tr>
+<tr><th>Bildgröße in Byte</th><td class="m">${fr('Breite · Höhe in Pixel · Bit','8')}</td></tr>
+<tr><th>Auflösung aus dem Scan</th><td class="m">${fr(`${rt('TWS − 1')} · Scanauflösung`,'Qualitäts- · Skalierungsfaktor')}</td></tr></tbody></table>${src('Formeln_Raster')}</div>`;
 
 // ---------- 5 RIP ----------
 const mod=(n,t,kurz,l,id,al)=>`<div class="mod"><div><h3><span class="num">${n}</span>${t}</h3><p>${kurz}</p>${ul(l)}</div><canvas id="${id}" width="320" height="220" role="img" aria-label="${al}"></canvas></div>`;
@@ -288,24 +289,22 @@ const F=[['Was ist ein Rel?','Die kleinste Einheit, die man belichten kann.'],
 ['Wie entsteht die Bitmap-Datei?','Der RIP vergleicht den Tonwert mit dem Schwellwert von jedem Rel. Größer oder gleich: 1, belichten. Kleiner: 0, nicht belichten.'],
 ['Formel für die Breite der Rasterzelle (A in dpi, R in l/cm)?',`m = n = ${fr('A','2,54 · R')}`],
 ['Formel für die Tonwertstufen?',`${q(fr('Auflösung','Rasterweite'))} + 1. Vor dem Quadrieren runden!`],
-['1524 dpi, 60er Raster: Wie viele Tonwerte?','1524 : (2,54 · 60) = 10. Dann 10 · 10 + 1 = <b>101</b>.'],
 ['Was tust du, wenn dpi und l/cm in einer Aufgabe stehen?','Zuerst umrechnen. l/cm mal 2,54 ergibt lpi.']];
 const abfrage=`<h2>Abfrage</h2><div class="k"><p>Erst selbst antworten, dann antippen.</p><div class="opt"><button id="qA">Alle zeigen</button><button id="qZ">Alle zudecken</button></div>
 ${F.map(([f],i)=>`<div class="q"><p>${i+1}. ${f}</p><button data-i="${i}">Antwort zeigen</button></div>`).join('')}</div>`;
 
 // ---------- Seite aufbauen ----------
-const TABS=[['grundlagen','Grundlagen',grund],['arten','AM, FM, XM',arten],['winkel','Winkel',winkel],['rechnen','Rechnen',rechnen],['rip','RIP und Bitmap',rip],['abfrage','Abfrage',abfrage]];
+const TABS=[['grundlagen','Grundlagen',grund],['arten','AM, FM, XM',arten],['winkel','Winkel',winkel],['rip','RIP und Bitmap',rip],['formeln','Formeln',formeln],['abfrage','Abfrage',abfrage]];
 const $=i=>document.getElementById(i);
-$('app').innerHTML=TABS.map(([i,,h])=>`<section id="s-${i}" role="tabpanel">${h}</section>`).join('');
-$('tabs').innerHTML=TABS.map(([i,n])=>`<button role="tab" data-t="${i}">${n}</button>`).join('');
-function zeige(t){if(!TABS.some(x=>x[0]==t))t='grundlagen';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t))}
-$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){history.replaceState(0,'','#'+t);zeige(t);scrollTo(0,0)}};
-onhashchange=()=>zeige(location.hash.slice(1));zeige(location.hash.slice(1));
+$('app').innerHTML=TABS.map(([i,,h])=>`<section id="s-${i}" >${h}</section>`).join('');
+$('tabs').innerHTML=TABS.map(([i,n])=>`<a href="#${i}" data-t="${i}">${n}</a>`).join('');
+function zeige(t){if(!TABS.some(x=>x[0]==t))t='grundlagen';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));document.querySelectorAll('#tabs a').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
+const ort=()=>{const t=location.hash.slice(1);zeige(t=='rechnen'?'formeln':t);scrollTo(0,0)};onhashchange=ort;ort();
 const merk=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 function lang(l){document.body.classList.toggle('kurz',!l);$('bK').setAttribute('aria-pressed',!l);$('bL').setAttribute('aria-pressed',l);merk('rlang',l?1:0)}
 $('bK').onclick=()=>lang(false);$('bL').onclick=()=>lang(true);if(merk('rlang')=='1')lang(true);
-function hell(h){document.body.classList.toggle('dark',!h);$('bH').textContent=h?'Dunkel':'Hell';merk('rhell',h?1:0)}
-$('bH').onclick=()=>hell(document.body.classList.contains('dark'));if(merk('rhell')=='1')hell(true);
+function hell(h){document.body.classList.toggle('dark',!h);$('bH').textContent=h?'Dunkel':'Hell';merk('rth',h?'l':'d')}
+$('bH').onclick=()=>hell(document.body.classList.contains('dark'));if(merk('rth')=='l')hell(true);
 const qb=[...document.querySelectorAll('.q button')];
 const qs=(b,o)=>{b.classList.toggle('offen',o);b.innerHTML=o?F[b.dataset.i][1]:'Antwort zeigen'};
 qb.forEach(b=>b.onclick=()=>qs(b,!b.classList.contains('offen')));
