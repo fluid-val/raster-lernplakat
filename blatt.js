@@ -45,7 +45,6 @@ const MK=[
 ['grundlagen','1c',[[940,1385,295,415]],{u:1088},1220,1930,[['a',477,587,1287],['r',987,1055,1722]]]];
 // Blatt 1 = Übungsblatt mit lila Notizen (uebungen.html), 2 und 3 = Beispiele aus dem Stoff (rechnen.html)
 const UEB=document.body.dataset.s=='uebungen',hier=b=>(b==1)==UEB;
-const BT={1:'Blatt 1',2:'AB_Rasterberechnung',3:'Raster_Grundlagen'};
 const id=(b,n)=>`b${b}-${n}`,name=(b,n)=>(b==1?'Aufgabe ':'Beispiel ')+(/[a-c]$/.test(n)?`${n.slice(0,-1)} ${n.slice(-1)})`:n),kurz=n=>/[a-c]$/.test(n)?n+')':n;
 function blatt(b,ms,y0=165,y1=2000,fokus){
  const rec=f=>`M${f[0]} ${f[1]}h${f[2]}v${f[3]}h${-f[2]}z`;
@@ -60,7 +59,7 @@ function task(o){const m=MK.find(x=>x[0]==o.d&&x[1]==o.n),b=bn(o.d);alle.push([b
   {t:'Formel aussuchen',m:o.f,w:o.fw},
   {t:'Einheiten prüfen',m:o.ein[0],w:o.ein[1],k:o.ein[2],n:o.ein[3]},
   {t:'Zahlen einsetzen',m:o.ins,w:'Gleiche Formel wie oben, nur stehen jetzt die Zahlen statt der Wörter da.'},...o.s];
- return `<article class="sheet" id="${id(b,o.n)}"><h3><span class="nrb">${kurz(o.n)}</span> ${b==1?BT[1]+', ':''}${name(b,o.n)}</h3><div class="paar">
+ return `<article class="sheet" id="${id(b,o.n)}"><h3><span class="nrb">${kurz(o.n)}</span> ${name(b,o.n)}</h3><div class="paar">
  <div class="ori"><b>Original</b><figure><figcaption>${BL[o.d]}. Antippen macht es groß.</figcaption>${blatt(o.d,[m],m[4],m[5],1)}</figure>
  <p class="soll"><b>Lösung auf dem Blatt:</b> ${o.soll}</p>${o.lila?`<div class="lila"><b>Lila Notizen dazu</b>${o.lila.map(l=>`<p>„${l[0]}“<br><span>${l[1]}</span></p>`).join('')}</div>`:''}</div>
  <div class="rech"><p class="task">${o.q}</p>
@@ -87,7 +86,7 @@ const svgInch=(()=>{let h='',w=62;for(let i=0;i<6;i++)h+=`<rect x="${14+i*w}" y=
  <path class="l" d="M14 132v10h62v-10"/><text class="tz" x="14" y="164">1 Zelle = 16 Rels breit</text><text class="ta" x="14" y="200">16 · 6 = 96 Rels pro Inch → Auflösung 96 dpi</text></svg>`})();
 const svgK=`<svg viewBox="0 0 400 200" role="img" aria-label="Zwei Rasterzellen nebeneinander, Abstand der Punktmitten ist die Rasterkonstante k"><rect class="G" x="40" y="20" width="120" height="120"/><rect class="G" x="160" y="20" width="120" height="120"/><circle class="on" cx="100" cy="80" r="34"/><circle class="on" cx="220" cy="80" r="34"/><path class="l" d="M100 80V164M220 80V164M100 158h120"/><text class="tz" x="160" y="186" text-anchor="middle">k = Abstand von Mitte zu Mitte</text><text x="296" y="70">Die Zelle ist</text><text x="296" y="90">auch k breit.</text></svg>`;
 
-const blattKopf=(n,t,p)=>`<h2 id="blatt${n}">${n==1?BT[1]+': ':''}${t}</h2><p class="sub">${p}</p><div class="chips" data-b="${n}"></div><div class="sheet blaetter">${Object.keys(BL).filter(b=>bn(b)==n).map(b=>`<figure><figcaption><b>${BL[b]}</b></figcaption>${blatt(b,MK.filter(m=>m[0]==b))}</figure>`).join('')}</div>`;
+const blattKopf=(n,t,p)=>`<h2 id="blatt${n}">${t}</h2><p class="sub">${p}</p><div class="chips" data-b="${n}"></div><div class="sheet blaetter">${Object.keys(BL).filter(b=>bn(b)==n).map(b=>`<figure><figcaption><b>${BL[b]}</b></figcaption>${blatt(b,MK.filter(m=>m[0]==b))}</figure>`).join('')}</div>`;
 
 // ---------- Inhalt ----------
 let h=`<h1 class="sr">Raster: Übungsblätter vorgerechnet</h1><div class="tg"><button id="bNur">Nur Rechnung</button><button id="bTh">Hell</button></div>
@@ -108,7 +107,7 @@ let h=`<h1 class="sr">Raster: Übungsblätter vorgerechnet</h1><div class="tg"><
 <li><b>Ausrechnen.</b> Die Zellenbreite sofort auf eine ganze Zahl runden, dann erst weiterrechnen.</li></ol></div>`;
 
 // ===== Blatt 1 =====
-h+='</section><section>'+blattKopf(1,'Uebungen_DRV1_Raster','Das ist das Blatt mit den lila Notizen. Es hat drei Beispiele. Das erste besteht aus zwei Rechnungen, die heißen hier 1 a) und 1 b). Die Nummern sind von mir, auf dem Blatt stehen keine.');
+h+='</section><section>'+blattKopf(1,'Uebungen_DRV1_Raster','Das Blatt hat drei Beispiele. Das erste besteht aus zwei Rechnungen, die heißen hier 1 a) und 1 b). Die Nummern sind von mir, auf dem Blatt stehen keine.');
 h+=task({d:'drv1',n:'1a',q:`Rasterweite ${mR('150 lpi')} / 48 l/cm; wie viele Tonwertstufen sind bei der Belichterauflösung ${mA('2400/inch')} / 667/cm möglich?`,
  geg:[[mA('2400/inch'),AU],[mR('150 lpi'),RW]],ges:TW,f:fT,fw:wT,ein:['dpi und lpi → passt','„/inch“ und „lpi“ heißen beide „pro Inch“. Du musst nichts umrechnen. Die beiden cm-Zahlen gehören zu 1 b).'],ins:iT(2400,150),s:tws(2400,150),e:'257 Tonwertstufen',soll:'16² + 1 = 257. Gleich ✓',hin:[`${iT('2400','150')} = 16<sup>2</sup> + 1 = 257`],
  lila:[['Steht für Tonwertstufe 0','Gemeint ist das + 1 in der Formel. Weiß zählt auch als Stufe.'],['Aufzeichnungsfeinheit entspricht Belichterauflösung','Zwei Wörter für dasselbe.'],['entweder lpi oder l/cm','Entscheide dich für eine Einheit und bleib dabei.'],['Gleiche Einheit!!!','Hier sind beide pro Inch.']]});
@@ -148,9 +147,9 @@ h+=task({d:'ab-2',n:'5',q:`Rechnung: Rasterweite ${mR('40 l/cm')}, Flächendecku
 const keine='Keine, das Blatt ist hier leer.';
 h+=task({d:'ab-2',n:'6a',q:`a) Wie viel TWS sind bei einer Auflösung von ${mA('2400 dpi')} und ${mR('60er Raster')} möglich?`,geg:[[mA('2400 dpi'),AU],[mR('60er Raster'),`${RW}: 60 l/cm`]],ges:`${TW} (TWS)`,f:fT,fw:wT,
  ein:[`${R('60 l/cm')} · 2,54 = ${R('152,4 lpi')}`,'dpi ist pro Inch, ein 60er Raster ist aber pro cm. <b>Passt nicht!</b> Also die 60 umrechnen: mal 2,54.','60 × 2,54 ='],ins:iT('2400','152,4'),s:tws(2400,152.4),e:'257 Tonwertstufen',soll:keine,hin:['60 l/cm · 2,54 = 152,4 lpi',`${iT('2400','152,4')} = 15,74…<sup>2</sup> + 1 ≈ 16<sup>2</sup> + 1 = 257`],w:'Der häufigste Fehler: direkt 2400 : 60 rechnen. Das ist falsch, weil dpi und l/cm nicht zusammenpassen.'});
-h+=task({d:'ab-2',n:'6b',q:`b) Wie viel TWS sind bei einer Auflösung von ${mA('667 dpcm')} und ${mR('48er Raster')} möglich?`,geg:[[mA('667 dpcm'),AU],[mR('48er Raster'),`${RW}: 48 l/cm`]],ges:`${TW} (TWS)`,f:fT,fw:wT,ein:['dpcm und l/cm → passt','dpcm heißt „dots per cm“, also pro cm. Beide sind pro cm, du musst nichts umrechnen.'],ins:iT(667,48),s:tws(667,48),e:'197 Tonwertstufen',soll:`${keine} Gleiche Zahlen wie Übungsblatt 1, Aufgabe 1 b), dort steht 197 ✓`,hin:[`${iT('667','48')} = 13,89…<sup>2</sup> + 1 ≈ 14<sup>2</sup> + 1 = 197`]});
-h+=a2({d:'ab-3',n:'7',q:`Bei einer Auflösung von ${mA('1800 dpi')} sollen rund ${mT('120')} TWS erreicht werden. Gesucht ist die Rasterweite.`,soll:`${keine} Gleiche Zahlen wie Übungsblatt 1, Aufgabe 2, dort steht 164 ✓`});
-h+=a3({d:'ab-3',n:'8',rt:'80er Raster',q:`Bei einem ${mR('80er Raster')} sollen rund ${mT('200')} TWS erreicht werden. Gesucht ist die Auflösung.`,soll:`${keine} Gleiche Zahlen wie Übungsblatt 1, Aufgabe 3, dort steht 2845 dpi ✓`,ges:AU,e:'Auflösung 1120 dpcm, das sind 2845 dpi',ein:['80er Raster = 80 l/cm','Es gibt nur eine Zahl mit Einheit. Sie ist pro cm, also wird das Ergebnis zuerst auch pro cm. Danach rechnest du es noch in dpi um.'],w:'Hier steht nicht dabei, in welcher Einheit. Schreib am besten beides hin.'});
+h+=task({d:'ab-2',n:'6b',q:`b) Wie viel TWS sind bei einer Auflösung von ${mA('667 dpcm')} und ${mR('48er Raster')} möglich?`,geg:[[mA('667 dpcm'),AU],[mR('48er Raster'),`${RW}: 48 l/cm`]],ges:`${TW} (TWS)`,f:fT,fw:wT,ein:['dpcm und l/cm → passt','dpcm heißt „dots per cm“, also pro cm. Beide sind pro cm, du musst nichts umrechnen.'],ins:iT(667,48),s:tws(667,48),e:'197 Tonwertstufen',soll:`${keine} Gleiche Zahlen wie Übungsblatt, Aufgabe 1 b), dort steht 197 ✓`,hin:[`${iT('667','48')} = 13,89…<sup>2</sup> + 1 ≈ 14<sup>2</sup> + 1 = 197`]});
+h+=a2({d:'ab-3',n:'7',q:`Bei einer Auflösung von ${mA('1800 dpi')} sollen rund ${mT('120')} TWS erreicht werden. Gesucht ist die Rasterweite.`,soll:`${keine} Gleiche Zahlen wie Übungsblatt, Aufgabe 2, dort steht 164 ✓`});
+h+=a3({d:'ab-3',n:'8',rt:'80er Raster',q:`Bei einem ${mR('80er Raster')} sollen rund ${mT('200')} TWS erreicht werden. Gesucht ist die Auflösung.`,soll:`${keine} Gleiche Zahlen wie Übungsblatt, Aufgabe 3, dort steht 2845 dpi ✓`,ges:AU,e:'Auflösung 1120 dpcm, das sind 2845 dpi',ein:['80er Raster = 80 l/cm','Es gibt nur eine Zahl mit Einheit. Sie ist pro cm, also wird das Ergebnis zuerst auch pro cm. Danach rechnest du es noch in dpi um.'],w:'Hier steht nicht dabei, in welcher Einheit. Schreib am besten beides hin.'});
 h+=task({d:'ab-4',n:'9',q:`Auflösung ${mA('1800 dpi')}, Rasterweite ${mR('110lpi')}. Gesucht: Anzahl der Rels für Höhe und Breite der Rasterzelle.`,geg:[[mA('1800 dpi'),AU],[mR('110lpi'),RW]],ges:`Seitenlänge der Rasterzelle in Rels (= ${ZB})`,f:`Seitenlänge = ${fr(AU,RW)}`,fw:'Gesucht ist nur, wie viele Rels die Zelle breit und hoch ist. Also kein „hoch 2“ und kein „plus 1“.',ein:['dpi und lpi → passt','Beide sind pro Inch.'],ins:fr(A('1800'),R('110')),s:teilen(1800,110),e:'16 Rels breit und 16 Rels hoch',soll:keine,hin:[`${fr('1800','110')} = 16,36… ≈ 16 Rels`]});
 h+=task({d:'ab-4',n:'10',q:`Auflösung von ${mA('1000 dpcm')} und ${mR('60 l/cm')}. Gesucht ist die Anzahl der Rels.`,geg:[[mA('1000 dpcm'),AU],[mR('60 l/cm'),RW]],ges:'Anzahl aller Rels in einer Rasterzelle',f:`Rels pro Zelle = ${q(fr(AU,RW))}`,fw:'Gesucht sind alle Rels der Zelle, also Breite mal Höhe. Deshalb „hoch 2“.',ein:['dpcm und l/cm → passt','Beide sind pro cm.'],ins:q(fr(A('1000'),R('60'))),s:[...teilen(1000,60),quad(17)],e:'289 Rels pro Rasterzelle',soll:keine,hin:[`${q(fr('1000','60'))} = 16,66…<sup>2</sup> ≈ 17<sup>2</sup> = 289 Rels`],w:'Hier kein plus 1. Das plus 1 gibt es nur, wenn Tonwertstufen gesucht sind.'});
 h+=task({d:'ab-4',n:'11',q:`${mR('60er Raster')}. Gesucht Seitenlänge in µm der Rels.`,geg:[[mR('60er Raster'),`${RW}: 60 l/cm`]],ges:'Seitenlänge in µm',f:`Seitenlänge = ${fr('10000 µm',R('Rasterweite in l/cm'))}`,fw:'Auf dem Blatt stehen zwei Formeln. Du brauchst die obere, weil ein 60er Raster pro cm ist. Die untere mit 25400 ist für lpi.',ein:['l/cm → oben 10000 µm','1 cm sind 10000 µm.',0,['1 cm = 10 mm','1 mm = 1000 µm','10 · 1000 = 10000 µm']],ins:fr('10000 µm',R('60')),s:[S('Teilen',`${fr('10000 µm',R('60'))} = 166,66… ≈ 167 µm`,'Auf 10000 µm liegen 60 Zellen nebeneinander.','10000 : 60 =',['Erste Ziffer nach dem Komma: 6','6 ist 5 oder mehr → aufrunden','→ 167'])],e:'Rund 167 µm',soll:keine,hin:[`${fr('10000 µm','60')} = 166,66… ≈ 167 µm`],w:'Das Blatt nennt das „Seitenlänge des Rel“. Wenn man durch die Rasterweite teilt, bekommt man aber die Breite der ganzen Rasterzelle. Rechne es in der Arbeit wie auf dem Blatt, aber frag eure Lehrkraft am besten kurz danach.'});
@@ -167,7 +166,7 @@ h+='</section>';
 app.innerHTML=h.replace(/(\d) (l\/cm|lpi|dpi|dpcm|mm|µm|cm|%|Bit|Rels)/g,'$1\u00a0$2').replace(/(Aufgabe|Beispiel|Übungsblatt) (\d)/g,'$1\u00a0$2').replace(/(\d) ([abc]\))/g,'$1\u00a0$2');
 document.querySelectorAll('main section').forEach(s=>{const k=s.querySelector('h2').id;if((k=='blatt1')!=UEB)s.remove()});
 document.querySelectorAll('.chips').forEach(c=>c.innerHTML=alle.filter(a=>a[0]==c.dataset.b).map(a=>`<a href="#${id(...a)}">${name(...a)}</a>`).join(''));
-document.querySelectorAll('.weiter').forEach(w=>{const n=alle[+w.dataset.i+1];w.innerHTML=n&&hier(n[0])?`<a href="#${id(...n)}">Weiter: ${name(...n)}</a>`:UEB?`<a href="./#formeln">Weiter: Alle Formeln</a>`:`<a href="./#abfrage">Weiter: Abfrage</a>`});
+document.querySelectorAll('.weiter').forEach(w=>{const n=alle[+w.dataset.i+1];w.innerHTML=n&&hier(n[0])?`<a href="#${id(...n)}">Weiter: ${name(...n)}</a>`:UEB?'':`<a href="./#abfrage">Weiter: Abfrage</a>`});
 app.addEventListener('click',e=>{const v=e.target.closest('.bl');if(!v)return;
  if(v.closest('.blaetter')&&e.target.closest('a'))return; // Nummer auf dem ganzen Blatt: direkt zur Rechnung
  e.preventDefault();const b=v.dataset.b;dT.textContent=BL[b];dB.innerHTML=blatt(b,MK.filter(m=>m[0]==b));dlg.showModal();dlg.scrollTop=0});
@@ -178,12 +177,11 @@ th(ls.get('rth')!=='l');bTh.onclick=()=>th(!document.body.classList.contains('da
 bNur.onclick=()=>{bNur.textContent=document.body.classList.toggle('nur')?'Mit Erklärung':'Nur Rechnung'};
 // Reiter und direkte Links zu jeder Aufgabe
 const tabs=document.getElementById('tabs');
-if(UEB)tabs.innerHTML='<a href="#blatt1">Blatt 1</a>';
-else{tabs.innerHTML=LT.map(([i,n])=>`<a href="${i=='rechnen'?'#basis':'./#'+i}"${i=='rechnen'?' class="on"':''}>${n}</a>`).join('');
+if(!UEB){tabs.innerHTML=LT.map(([i,n])=>`<a href="${i=='rechnen'?'#basis':'./#'+i}"${i=='rechnen'?' class="on"':''}>${n}</a>`).join('');
  document.querySelector('.tg').insertAdjacentHTML('afterend','<div class="unter"><a href="#basis">So geht’s</a><a href="#blatt2">AB_Rasterberechnung</a><a href="#blatt3">Raster_Grundlagen</a></div>')}
 function ort(){const x=location.hash.slice(1),z=document.getElementById(x);
  if(!z&&/^(basis|blatt\d|b\d-\w+)$/.test(x))return location.replace((UEB?'rechnen.html':'uebungen.html')+location.hash); // alte Links
  const s=z?.closest('section')||document.querySelector('section'),k=s.querySelector('h2').id;
  document.querySelectorAll('section').forEach(y=>y.classList.toggle('on',y==s));
- document.querySelectorAll(UEB?'#tabs a':'.unter a').forEach(a=>a.classList.toggle('on',a.hash=='#'+k));!z||z.id==k?scrollTo(0,0):z.scrollIntoView()}
+ document.querySelectorAll('.unter a').forEach(a=>a.classList.toggle('on',a.hash=='#'+k));!z||z.id==k?scrollTo(0,0):z.scrollIntoView()}
 onhashchange=ort;ort();

@@ -99,7 +99,7 @@ body.kurz .lang{display:none}
 <div class="opt"><button id="bK" aria-pressed="true">Kurz</button><button id="bL" aria-pressed="false">Ausführlich</button><button id="bH">Hell</button></div>
 <div id="app"></div>
 </main>
-<script src="reiter.js?5"></script>
+<script src="reiter.js?6"></script>
 <script>
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,rt=x=>`<span class="rt">√<span>${x}</span></span>`;
 const A=x=>`<span class="a">${x}</span>`,R=x=>`<span class="r">${x}</span>`,Z=x=>`<span class="z">${x}</span>`,T=x=>`<span class="t">${x}</span>`;
@@ -225,9 +225,9 @@ const ue=(...a)=>a.map(([t,i])=>`<a href="${i.startsWith('b1')?'uebungen':'rechn
 const fz=(n,f,w,u)=>`<tr><th>${n}</th><td class="m">${f}</td><td class="sub">${w}</td><td>${u}</td></tr>`;
 const formeln=`<h2>Formeln</h2>
 <div class="k"><h3>Die drei wichtigsten</h3><table class="ftab">
-<tbody>${fz('Tonwertstufen',`${TW} = ${q(fr(AU,RW))} + 1`,'teilen, runden, hoch 2, plus 1',ue(['Übungsblatt 1, Aufgabe 1 a)','b1-1a']))}
-${fz('Rasterweite',`${RW} = ${fr(AU,rt(TW))}`,'Wurzel, runden, teilen',ue(['Übungsblatt 1, Aufgabe 2','b1-2']))}
-${fz('Auflösung',`${AU} = ${RW} · ${rt(TW)}`,'Wurzel, runden, malnehmen',ue(['Übungsblatt 1, Aufgabe 3','b1-3']))}</tbody></table>
+<tbody>${fz('Tonwertstufen',`${TW} = ${q(fr(AU,RW))} + 1`,'teilen, runden, hoch 2, plus 1',ue(['Übungsblatt, Aufgabe 1 a)','b1-1a']))}
+${fz('Rasterweite',`${RW} = ${fr(AU,rt(TW))}`,'Wurzel, runden, teilen',ue(['Übungsblatt, Aufgabe 2','b1-2']))}
+${fz('Auflösung',`${AU} = ${RW} · ${rt(TW)}`,'Wurzel, runden, malnehmen',ue(['Übungsblatt, Aufgabe 3','b1-3']))}</tbody></table>
 <div class="bad" style="margin-top:16px"><b>Zwei Regeln, sonst ist es falsch</b>${ul(['<b>Gleiche Einheiten!</b> Beides pro Inch oder beides pro cm. Von cm zu Inch: <b>mal 2,54</b>. Von Inch zu cm: <b>geteilt durch 2,54</b>.','<b>Sofort runden!</b> Das Ergebnis vom Teilen oder von der Wurzel auf eine ganze Zahl runden, dann erst weiterrechnen.'])}</div>
 <p class="lang">Auf dem Formelblatt steht unter der Wurzel „Tonwertstufen − 1“. Bei euren Aufgaben kommt nach dem Runden dasselbe heraus. Nimm die Formel, die in der Arbeit dabeisteht.</p>
 ${src('AB_Rasterberechnung S. 3, Formeln_Raster')}</div>
