@@ -109,3 +109,4 @@ dialog .bl{cursor:default;border:0;border-radius:0}
 .lila{border:1.5px solid #8b4df0;border-radius:8px;padding:10px 14px;font-size:16px;margin:0 0 8px}.lila>b{display:block;font-size:14px;color:#8b4df0}body.dark .lila>b{color:#bb95fb}
 .lila p{margin:6px 0 0}.lila span{color:var(--mut)}
 h2{scroll-margin-top:240px}
+body[data-s=uebungen] .tg{display:none}

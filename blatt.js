@@ -45,7 +45,7 @@ const MK=[
 ['grundlagen','1c',[[940,1385,295,415]],{u:1088},1220,1930,[['a',477,587,1287],['r',987,1055,1722]]]];
 // Blatt 1 = Übungsblatt mit lila Notizen (uebungen.html), 2 und 3 = Beispiele aus dem Stoff (rechnen.html)
 const UEB=document.body.dataset.s=='uebungen',hier=b=>(b==1)==UEB;
-const BT={1:'Übungsblatt 1',2:'AB_Rasterberechnung',3:'Raster_Grundlagen'};
+const BT={1:'Blatt 1',2:'AB_Rasterberechnung',3:'Raster_Grundlagen'};
 const id=(b,n)=>`b${b}-${n}`,name=(b,n)=>(b==1?'Aufgabe ':'Beispiel ')+(/[a-c]$/.test(n)?`${n.slice(0,-1)} ${n.slice(-1)})`:n),kurz=n=>/[a-c]$/.test(n)?n+')':n;
 function blatt(b,ms,y0=165,y1=2000,fokus){
  const rec=f=>`M${f[0]} ${f[1]}h${f[2]}v${f[3]}h${-f[2]}z`;
@@ -178,7 +178,7 @@ th(ls.get('rth')!=='l');bTh.onclick=()=>th(!document.body.classList.contains('da
 bNur.onclick=()=>{bNur.textContent=document.body.classList.toggle('nur')?'Mit Erklärung':'Nur Rechnung'};
 // Reiter und direkte Links zu jeder Aufgabe
 const tabs=document.getElementById('tabs');
-if(UEB)tabs.innerHTML='<a href="#blatt1">Übungsblatt 1</a>';
+if(UEB)tabs.innerHTML='<a href="#blatt1">Blatt 1</a>';
 else{tabs.innerHTML=LT.map(([i,n])=>`<a href="${i=='rechnen'?'#basis':'./#'+i}"${i=='rechnen'?' class="on"':''}>${n}</a>`).join('');
  document.querySelector('.tg').insertAdjacentHTML('afterend','<div class="unter"><a href="#basis">So geht’s</a><a href="#blatt2">AB_Rasterberechnung</a><a href="#blatt3">Raster_Grundlagen</a></div>')}
 function ort(){const x=location.hash.slice(1),z=document.getElementById(x);

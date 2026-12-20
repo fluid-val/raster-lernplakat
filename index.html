@@ -99,7 +99,7 @@ body.kurz .lang{display:none}
 <div class="opt"><button id="bK" aria-pressed="true">Kurz</button><button id="bL" aria-pressed="false">Ausführlich</button><button id="bH">Hell</button></div>
 <div id="app"></div>
 </main>
-<script src="reiter.js?4"></script>
+<script src="reiter.js?5"></script>
 <script>
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,rt=x=>`<span class="rt">√<span>${x}</span></span>`;
 const A=x=>`<span class="a">${x}</span>`,R=x=>`<span class="r">${x}</span>`,Z=x=>`<span class="z">${x}</span>`,T=x=>`<span class="t">${x}</span>`;
@@ -238,11 +238,7 @@ ${fz('Rasterkonstante k',`${fr('10 mm',R('l/cm'))} oder ${fr('25,4 mm',R('lpi'))
 ${fz('Fläche der Zelle','k<sup>2</sup>','k ausrechnen, hoch 2',ue(['Rechnen, Beispiel 3','b2-3']))}
 ${fz('Fläche des Punkts',`k<sup>2</sup> · ${fr('Flächendeckung','100 %')}`,'Zellfläche mal Prozent',ue(['Rechnen, Beispiel 5','b2-5']))}
 ${fz('Seitenlänge in µm',`${fr('10000 µm',R('l/cm'))} oder ${fr('25400 µm',R('lpi'))}`,'teilen',ue(['Rechnen, Beispiel 11','b2-11']))}</tbody></table>
-${src('AB_Rasterberechnung S. 2 bis 4')}</div>
-<div class="k lang"><h3>Steht im Formelblatt, aber ohne Aufgabe dazu</h3><table class="ftab"><tbody>
-<tr><th>Spotgröße</th><td class="m">${fr(`25,4 mm · ${rt('2')}`,A('Auflösung in dpi'))}</td></tr>
-<tr><th>Bildgröße in Byte</th><td class="m">${fr('Breite · Höhe in Pixel · Bit','8')}</td></tr>
-<tr><th>Auflösung aus dem Scan</th><td class="m">${fr(`${rt('TWS − 1')} · Scanauflösung`,'Qualitäts- · Skalierungsfaktor')}</td></tr></tbody></table>${src('Formeln_Raster')}</div>`;
+${src('AB_Rasterberechnung S. 2 bis 4')}</div>`;
 
 // ---------- 5 RIP ----------
 const mod=(n,t,kurz,l,id,al)=>`<div class="mod"><div><h3><span class="num">${n}</span>${t}</h3><p>${kurz}</p>${ul(l)}</div><canvas id="${id}" width="320" height="220" role="img" aria-label="${al}"></canvas></div>`;
