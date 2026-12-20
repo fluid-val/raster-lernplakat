@@ -99,6 +99,7 @@ body.kurz .lang{display:none}
 <div class="opt"><button id="bK" aria-pressed="true">Kurz</button><button id="bL" aria-pressed="false">Ausführlich</button><button id="bH">Hell</button></div>
 <div id="app"></div>
 </main>
+<script src="reiter.js?4"></script>
 <script>
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,rt=x=>`<span class="rt">√<span>${x}</span></span>`;
 const A=x=>`<span class="a">${x}</span>`,R=x=>`<span class="r">${x}</span>`,Z=x=>`<span class="z">${x}</span>`,T=x=>`<span class="t">${x}</span>`;
@@ -146,7 +147,7 @@ ${src('AB_Rasterberechnung S. 1')}</div>
 <p class="m">m = n = ${fr(A('A [dpi]'),'2,54 · '+R('R [l/cm]'))}</p>
 <p class="m">${T('N')} = m · n + 1</p>
 ${ul(['m = Spalten, n = Zeilen: So viele Rels ist die Zelle breit und hoch.',A('A')+' = Belichterauflösung in dpi',R('R')+' = Rasterfeinheit (Rasterweite) in Linien pro cm',T('N')+' = Anzahl der darstellbaren Tonwerte','2,54 steht da, weil 1 Inch = 2,54 cm ist.','+ 1 steht für Weiß: kein einziges Rel belichtet.'])}
-${esel('Feineres Raster = kleinere Zelle = weniger Tonwerte.')}<p><a href="uebungen.html#blatt3">Auflösungsberechnung mit 1524 dpi: Übungsblatt 3</a></p>
+${esel('Feineres Raster = kleinere Zelle = weniger Tonwerte.')}<p><a href="rechnen.html#blatt3">Auflösungsberechnung mit 1524 dpi, Schritt für Schritt</a></p>
 ${src('Raster_Grundlagen S. 4 und 5')}</div>`;
 
 // ---------- 2 AM FM XM ----------
@@ -220,23 +221,23 @@ ${hin('Die Raster der vier Farben werden in verschiedenen Winkeln gedruckt, dami
 ${src('AB_Raster_AM_FM_Hybrid S. 1 und 2, Raster_Grundlagen S. 8 und 9, Belichter_AULL S. 129')}</div>`;
 
 // ---------- 4 Formeln ----------
-const ue=(...a)=>a.map(([t,i])=>`<a href="uebungen.html#${i}">${t}</a>`).join('<br>');
+const ue=(...a)=>a.map(([t,i])=>`<a href="${i.startsWith('b1')?'uebungen':'rechnen'}.html#${i}">${t}</a>`).join('<br>');
 const fz=(n,f,w,u)=>`<tr><th>${n}</th><td class="m">${f}</td><td class="sub">${w}</td><td>${u}</td></tr>`;
 const formeln=`<h2>Formeln</h2>
 <div class="k"><h3>Die drei wichtigsten</h3><table class="ftab">
-<tbody>${fz('Tonwertstufen',`${TW} = ${q(fr(AU,RW))} + 1`,'teilen, runden, hoch 2, plus 1',ue(['Blatt 1, Aufgabe 1 a)','b1-1a']))}
-${fz('Rasterweite',`${RW} = ${fr(AU,rt(TW))}`,'Wurzel, runden, teilen',ue(['Blatt 1, Aufgabe 2','b1-2']))}
-${fz('Auflösung',`${AU} = ${RW} · ${rt(TW)}`,'Wurzel, runden, malnehmen',ue(['Blatt 1, Aufgabe 3','b1-3']))}</tbody></table>
+<tbody>${fz('Tonwertstufen',`${TW} = ${q(fr(AU,RW))} + 1`,'teilen, runden, hoch 2, plus 1',ue(['Übungsblatt 1, Aufgabe 1 a)','b1-1a']))}
+${fz('Rasterweite',`${RW} = ${fr(AU,rt(TW))}`,'Wurzel, runden, teilen',ue(['Übungsblatt 1, Aufgabe 2','b1-2']))}
+${fz('Auflösung',`${AU} = ${RW} · ${rt(TW)}`,'Wurzel, runden, malnehmen',ue(['Übungsblatt 1, Aufgabe 3','b1-3']))}</tbody></table>
 <div class="bad" style="margin-top:16px"><b>Zwei Regeln, sonst ist es falsch</b>${ul(['<b>Gleiche Einheiten!</b> Beides pro Inch oder beides pro cm. Von cm zu Inch: <b>mal 2,54</b>. Von Inch zu cm: <b>geteilt durch 2,54</b>.','<b>Sofort runden!</b> Das Ergebnis vom Teilen oder von der Wurzel auf eine ganze Zahl runden, dann erst weiterrechnen.'])}</div>
 <p class="lang">Auf dem Formelblatt steht unter der Wurzel „Tonwertstufen − 1“. Bei euren Aufgaben kommt nach dem Runden dasselbe heraus. Nimm die Formel, die in der Arbeit dabeisteht.</p>
 ${src('AB_Rasterberechnung S. 3, Formeln_Raster')}</div>
 <div class="k"><h3>Die anderen</h3><table class="ftab"><tbody>
-${fz('Zellenbreite in Rels',fr(AU,RW),'teilen, runden',ue(['Blatt 2, Aufgabe 9','b2-9']))}
-${fz('Rels pro Zelle',q(fr(AU,RW)),'teilen, runden, hoch 2',ue(['Blatt 2, Aufgabe 10','b2-10']))}
-${fz('Rasterkonstante k',`${fr('10 mm',R('l/cm'))} oder ${fr('25,4 mm',R('lpi'))}`,'teilen',ue(['Blatt 2, Aufgabe 2','b2-2']))}
-${fz('Fläche der Zelle','k<sup>2</sup>','k ausrechnen, hoch 2',ue(['Blatt 2, Aufgabe 3','b2-3']))}
-${fz('Fläche des Punkts',`k<sup>2</sup> · ${fr('Flächendeckung','100 %')}`,'Zellfläche mal Prozent',ue(['Blatt 2, Aufgabe 5','b2-5']))}
-${fz('Seitenlänge in µm',`${fr('10000 µm',R('l/cm'))} oder ${fr('25400 µm',R('lpi'))}`,'teilen',ue(['Blatt 2, Aufgabe 11','b2-11']))}</tbody></table>
+${fz('Zellenbreite in Rels',fr(AU,RW),'teilen, runden',ue(['Rechnen, Beispiel 9','b2-9']))}
+${fz('Rels pro Zelle',q(fr(AU,RW)),'teilen, runden, hoch 2',ue(['Rechnen, Beispiel 10','b2-10']))}
+${fz('Rasterkonstante k',`${fr('10 mm',R('l/cm'))} oder ${fr('25,4 mm',R('lpi'))}`,'teilen',ue(['Rechnen, Beispiel 2','b2-2']))}
+${fz('Fläche der Zelle','k<sup>2</sup>','k ausrechnen, hoch 2',ue(['Rechnen, Beispiel 3','b2-3']))}
+${fz('Fläche des Punkts',`k<sup>2</sup> · ${fr('Flächendeckung','100 %')}`,'Zellfläche mal Prozent',ue(['Rechnen, Beispiel 5','b2-5']))}
+${fz('Seitenlänge in µm',`${fr('10000 µm',R('l/cm'))} oder ${fr('25400 µm',R('lpi'))}`,'teilen',ue(['Rechnen, Beispiel 11','b2-11']))}</tbody></table>
 ${src('AB_Rasterberechnung S. 2 bis 4')}</div>
 <div class="k lang"><h3>Steht im Formelblatt, aber ohne Aufgabe dazu</h3><table class="ftab"><tbody>
 <tr><th>Spotgröße</th><td class="m">${fr(`25,4 mm · ${rt('2')}`,A('Auflösung in dpi'))}</td></tr>
@@ -297,9 +298,9 @@ ${F.map(([f],i)=>`<div class="q"><p>${i+1}. ${f}</p><button data-i="${i}">Antwor
 const TABS=[['grundlagen','Grundlagen',grund],['arten','AM, FM, XM',arten],['winkel','Winkel',winkel],['rip','RIP und Bitmap',rip],['formeln','Formeln',formeln],['abfrage','Abfrage',abfrage]];
 const $=i=>document.getElementById(i);
 $('app').innerHTML=TABS.map(([i,,h])=>`<section id="s-${i}" >${h}</section>`).join('');
-$('tabs').innerHTML=TABS.map(([i,n])=>`<a href="#${i}" data-t="${i}">${n}</a>`).join('');
+$('tabs').innerHTML=LT.map(([i,n])=>`<a href="${i=='rechnen'?'rechnen.html':'#'+i}" data-t="${i}">${n}</a>`).join('');
 function zeige(t){if(!TABS.some(x=>x[0]==t))t='grundlagen';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));document.querySelectorAll('#tabs a').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
-const ort=()=>{const t=location.hash.slice(1);zeige(t=='rechnen'?'formeln':t);scrollTo(0,0)};onhashchange=ort;ort();
+const ort=()=>{const t=location.hash.slice(1);if(t=='rechnen')return location.replace('rechnen.html');zeige(t);scrollTo(0,0)};onhashchange=ort;ort();
 const merk=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 function lang(l){document.body.classList.toggle('kurz',!l);$('bK').setAttribute('aria-pressed',!l);$('bL').setAttribute('aria-pressed',l);merk('rlang',l?1:0)}
 $('bK').onclick=()=>lang(false);$('bL').onclick=()=>lang(true);if(merk('rlang')=='1')lang(true);
