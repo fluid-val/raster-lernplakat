@@ -57,13 +57,14 @@ p{margin:6px 0}
 .opt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .los{display:block;width:100%;text-align:left;color:var(--aufl);background:var(--soft);border:0;padding:11px 15px;margin-top:12px}
 .lsg{display:none;margin-top:4px}.lsg.auf{display:block}
+.fs{padding:10px}.fs img{display:block;width:100%;max-width:864px;height:auto;margin:auto;border-radius:8px}
 .frag{margin:0}.frag li{margin:6px 0}
 @media(max-width:760px){.two{grid-template-columns:1fr}.k{padding:18px 15px}.m{font-size:18px}h1{font-size:24px}}
 @media print{.bar,.opt,.los{display:none}section{display:block}}
 </style>
 </head>
 <body class="dark">
-<nav class="bar"><div class="seg"><a href="./">Lernen</a><a href="uebungen.html" aria-current="page">Übungsblätter</a></div><div class="reiter" id="tabs"><a href="#vor" data-t="vor">Vorgerechnet</a><a href="#ueben" data-t="ueben">Selbst üben</a></div></nav>
+<nav class="bar"><div class="seg"><a href="./">Lernen</a><a href="uebungen.html" aria-current="page">Übungsblätter</a></div><div class="reiter" id="tabs"><a href="#vor" data-t="vor">Vorgerechnet</a><a href="#ueben" data-t="ueben">Selbst üben</a><a href="#formel" data-t="formel">Formelsammlung</a></div></nav>
 <main>
 
 <section id="s-vor">
@@ -123,12 +124,18 @@ p{margin:6px 0}
 <div class="opt"><button id="neu">Neue Zahlen</button><button id="alleAuf">Alle Lösungen zeigen</button><button id="alleZu">Alle zudecken</button></div>
 <div id="blatt"></div>
 </section>
+
+<section id="s-formel">
+<h1>Formelsammlung</h1>
+<p class="sub">Deine eigene Formelsammlung zur Rasterberechnung. Antippen öffnet sie groß.</p>
+<div class="k fs"><a href="blatt/formelsammlung.webp" target="_blank"><img src="blatt/formelsammlung.webp" alt="Formelsammlung Rasterberechnung: Rasterzelle und Tonstufen, prozentuale Tonstufen, Rasterweite zu Belichter, Belichter zu Rasterweite" width="864" height="1152"></a></div>
+</section>
 </main>
 <script>
 const $=i=>document.getElementById(i),de=x=>String(x).replace('.',',');
 try{if(localStorage.getItem('rth')=='l')document.body.classList.remove('dark')}catch(e){}
 // Reiter
-function ort(){const t=location.hash.slice(1)=='ueben'?'ueben':'vor';
+function ort(){const h=location.hash.slice(1),t=['ueben','formel'].includes(h)?h:'vor';
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));
  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));scrollTo(0,0)}
 onhashchange=ort;ort();
