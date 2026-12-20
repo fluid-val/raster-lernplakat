@@ -75,6 +75,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blau);margin:8px 0 0
 .q{border-bottom:1px solid var(--line);padding:14px 0}.q p{font-weight:600;margin:0 0 8px}
 .q button{display:block;width:100%;text-align:left;font:inherit;color:var(--blau);background:var(--blaub);border:0;border-radius:8px;padding:11px 15px;cursor:pointer}
 .opt+.opt{margin-top:8px}[id^=qg]{scroll-margin-top:140px}@media(min-width:800px){[id^=qg]{scroll-margin-top:80px}}
+.qt{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:2px}
 .q button.offen{color:var(--ink);background:var(--soft)}
 body.kurz .lang{display:none}
 .wt{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.wt b{font-weight:600}
@@ -100,7 +101,7 @@ body.kurz .lang{display:none}
 <div class="opt"><button id="bK" aria-pressed="true">Kurz</button><button id="bL" aria-pressed="false">Ausführlich</button><button id="bH">Hell</button></div>
 <div id="app"></div>
 </main>
-<script src="reiter.js?6"></script>
+<script src="reiter.js?7"></script>
 <script>
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,rt=x=>`<span class="rt">√<span>${x}</span></span>`;
 const A=x=>`<span class="a">${x}</span>`,R=x=>`<span class="r">${x}</span>`,Z=x=>`<span class="z">${x}</span>`,T=x=>`<span class="t">${x}</span>`;
@@ -148,7 +149,7 @@ ${src('AB_Rasterberechnung S. 1')}</div>
 <p class="m">m = n = ${fr(A('A [dpi]'),'2,54 · '+R('R [l/cm]'))}</p>
 <p class="m">${T('N')} = m · n + 1</p>
 ${ul(['m = Spalten, n = Zeilen: So viele Rels ist die Zelle breit und hoch.',A('A')+' = Belichterauflösung in dpi',R('R')+' = Rasterfeinheit (Rasterweite) in Linien pro cm',T('N')+' = Anzahl der darstellbaren Tonwerte','2,54 steht da, weil 1 Inch = 2,54 cm ist.','+ 1 steht für Weiß: kein einziges Rel belichtet.'])}
-${esel('Feineres Raster = kleinere Zelle = weniger Tonwerte.')}<p><a href="rechnen.html#blatt3">Auflösungsberechnung mit 1524 dpi, Schritt für Schritt</a></p>
+${esel('Feineres Raster = kleinere Zelle = weniger Tonwerte.')}
 ${src('Raster_Grundlagen S. 4 und 5')}</div>`;
 
 // ---------- 2 AM FM XM ----------
@@ -221,26 +222,6 @@ ${ul(['Abstand der Winkel: jeweils <b>30°</b> (C, K, M). Nur Yellow liegt 15° 
 ${hin('Die Raster der vier Farben werden in verschiedenen Winkeln gedruckt, damit beim Übereinanderdruck kein störendes Moiré entsteht.')}
 ${src('AB_Raster_AM_FM_Hybrid S. 1 und 2, Raster_Grundlagen S. 8 und 9, Belichter_AULL S. 129')}</div>`;
 
-// ---------- 4 Formeln ----------
-const ue=(...a)=>a.map(([t,i])=>`<a href="${i.startsWith('b1')?'uebungen':'rechnen'}.html#${i}">${t}</a>`).join('<br>');
-const fz=(n,f,w,u)=>`<tr><th>${n}</th><td class="m">${f}</td><td class="sub">${w}</td><td>${u}</td></tr>`;
-const formeln=`<h2>Formeln</h2>
-<div class="k"><h3>Die drei wichtigsten</h3><table class="ftab">
-<tbody>${fz('Tonwertstufen',`${TW} = ${q(fr(AU,RW))} + 1`,'teilen, runden, hoch 2, plus 1',ue(['Übungsblatt, Aufgabe 1 a)','b1-1a']))}
-${fz('Rasterweite',`${RW} = ${fr(AU,rt(TW))}`,'Wurzel, runden, teilen',ue(['Übungsblatt, Aufgabe 2','b1-2']))}
-${fz('Auflösung',`${AU} = ${RW} · ${rt(TW)}`,'Wurzel, runden, malnehmen',ue(['Übungsblatt, Aufgabe 3','b1-3']))}</tbody></table>
-<div class="bad" style="margin-top:16px"><b>Zwei Regeln, sonst ist es falsch</b>${ul(['<b>Gleiche Einheiten!</b> Beides pro Inch oder beides pro cm. Von cm zu Inch: <b>mal 2,54</b>. Von Inch zu cm: <b>geteilt durch 2,54</b>.','<b>Sofort runden!</b> Das Ergebnis vom Teilen oder von der Wurzel auf eine ganze Zahl runden, dann erst weiterrechnen.'])}</div>
-<p class="lang">Auf dem Formelblatt steht unter der Wurzel „Tonwertstufen − 1“. Bei euren Aufgaben kommt nach dem Runden dasselbe heraus. Nimm die Formel, die in der Arbeit dabeisteht.</p>
-${src('AB_Rasterberechnung S. 3, Formeln_Raster')}</div>
-<div class="k"><h3>Die anderen</h3><table class="ftab"><tbody>
-${fz('Zellenbreite in Rels',fr(AU,RW),'teilen, runden',ue(['Rechnen, Beispiel 9','b2-9']))}
-${fz('Rels pro Zelle',q(fr(AU,RW)),'teilen, runden, hoch 2',ue(['Rechnen, Beispiel 10','b2-10']))}
-${fz('Rasterkonstante k',`${fr('10 mm',R('l/cm'))} oder ${fr('25,4 mm',R('lpi'))}`,'teilen',ue(['Rechnen, Beispiel 2','b2-2']))}
-${fz('Fläche der Zelle','k<sup>2</sup>','k ausrechnen, hoch 2',ue(['Rechnen, Beispiel 3','b2-3']))}
-${fz('Fläche des Punkts',`k<sup>2</sup> · ${fr('Flächendeckung','100 %')}`,'Zellfläche mal Prozent',ue(['Rechnen, Beispiel 5','b2-5']))}
-${fz('Seitenlänge in µm',`${fr('10000 µm',R('l/cm'))} oder ${fr('25400 µm',R('lpi'))}`,'teilen',ue(['Rechnen, Beispiel 11','b2-11']))}</tbody></table>
-${src('AB_Rasterberechnung S. 2 bis 4')}</div>`;
-
 // ---------- 5 RIP ----------
 const mod=(n,t,kurz,l,id,al)=>`<div class="mod"><div><h3><span class="num">${n}</span>${t}</h3><p>${kurz}</p>${ul(l)}</div><canvas id="${id}" width="320" height="220" role="img" aria-label="${al}"></canvas></div>`;
 const rip=`<h2>RIP und Bitmap</h2>
@@ -269,84 +250,144 @@ ${src('Raster_Grundlagen S. 3')}</div>
 ${hin('Der RIP vergleicht den Tonwert an jeder Stelle mit dem Schwellwert in der Rasterzelle. Ist der Tonwert größer oder gleich, wird das Rel belichtet (1), sonst nicht (0). Das Ergebnis ist die Bitmap-Datei.')}
 ${src('Raster_Grundlagen S. 4 und 7, Belichter_AULL S. 129, RIP_Belichter S. 5')}</div>`;
 
-// ---------- 6 Abfrage ----------
+// ---------- 6 Abfrage: 100 Fragen ----------
 const FG=[['Grundlagen',[
-['Was ist ein Rel?','Die kleinste Einheit, die man belichten kann.'],
+['Was ist ein Rel?','Die kleinste Einheit, die man belichten kann. Ein Kästchen.'],
 ['Was ist ein Dot?','Ein belichtetes Rel.'],
-['Was ist der Unterschied zwischen Rasterpunkt und Rasterzelle?','Die Rasterzelle ist das ganze Quadrat aus Rels. Der Rasterpunkt ist nur die belichtete Stelle darin. Er besteht aus vielen Dots.'],
-['Warum muss man im Druck rastern?','Die Druckmaschine kann nur Farbe oder keine Farbe drucken. Das Raster täuscht dem Auge Helligkeiten vor.'],
-['Was ist die Rasterkonstante?','Der Abstand von Punktmitte zu Punktmitte. Sie ist so lang, wie eine Rasterzelle breit ist.'],
+['Was ist ein Rasterpunkt?','Die belichtete Stelle einer Rasterzelle. Er besteht aus vielen Dots.'],
+['Was ist eine Rasterzelle?','Das ganze Quadrat aus Rels. Der Rasterpunkt sitzt darin.'],
+['Kann ein Rasterpunkt größer sein als seine Rasterzelle?','Nein. Er kann höchstens die ganze Zelle füllen, das sind 100 %.'],
+['Rel, Dot, Rasterpunkt: Wie merkst du dir den Unterschied?','Rel = Kästchen. Dot = Kästchen, das belichtet ist. Viele Dots = Rasterpunkt.'],
+['Warum muss man im Druck rastern?','Die Druckmaschine kann nur Farbe oder keine Farbe drucken. Grau gibt es nicht. Das Raster täuscht dem Auge Helligkeiten vor.'],
+['Wie entsteht im Druck der Eindruck von Grau?','Durch viele kleine Punkte. Aus der Entfernung mischt das Auge sie zu einer Helligkeit.'],
+['Was ist die Rasterkonstante?','Der Abstand von Punktmitte zu Punktmitte.'],
+['Wie lang ist die Rasterkonstante im Vergleich zur Rasterzelle?','Genauso lang, wie die Zelle breit ist.'],
 ['Was sagt die Auflösung und welche Einheit hat sie?','Wie viele Rels auf 1 Inch oder 1 cm passen. Einheit: dpi oder dpcm.'],
 ['Was sagt die Rasterweite und welche Einheit hat sie?','Wie viele Rasterzellen auf 1 Inch oder 1 cm passen. Einheit: lpi oder l/cm.'],
+['Was ist der Unterschied zwischen Auflösung und Rasterweite?','Die Auflösung zählt Rels pro Länge. Die Rasterweite zählt Rasterzellen pro Länge.'],
 ['Was heißt „60er Raster“?','60 Linien pro cm, also 60 l/cm. Auf 1 cm passen 60 Rasterzellen.'],
+['Wofür stehen dpi und lpi?','dpi = dots per inch, Punkte pro Inch.<br>lpi = lines per inch, Linien pro Inch.'],
+['Wie viele cm hat ein Inch?','2,54 cm.'],
 ['Die Auflösung bleibt gleich, das Raster wird feiner. Was passiert mit den Tonwerten?','Es werden weniger. Feineres Raster = kleinere Zelle = weniger Rels pro Zelle = weniger Tonwerte.'],
-['Was sind Lichter und was sind Tiefen?','Lichter sind die hellen Stellen im Bild, Tiefen die dunklen. Dazwischen liegen die Mitteltöne.']]],
+['Was bringt es, wenn mehr Rels in einer Rasterzelle sind?','Es sind mehr Helligkeiten möglich, also mehr Tonwerte.'],
+['Was ist ein Tonwert?','Wie dunkel eine Stelle ist, in Prozent.'],
+['Was sind Lichter, Mitteltöne und Tiefen?','Lichter sind die hellen Stellen, Tiefen die dunklen. Mitteltöne liegen dazwischen.']]],
 ['AM, FM, XM',[
-['Was ist ein AM-Raster?','Amplitudenmoduliert: Abstände gleich, Punktgrößen verschieden. Je dunkler, desto größer der Punkt.'],
-['Vorteile und Nachteile vom AM-Raster?','<b>Plus:</b> geringerer Tonwertzuwachs, gleichmäßige Mitteltöne, hohe Prozesssicherheit (ISO/PSO).<br><b>Minus:</b> Moiré und Rosetten, weniger Details als FM.'],
-['Was ist ein FM-Raster?','Frequenzmoduliert: Punktgrößen gleich, Abstände verschieden. Je dunkler, desto mehr Punkte. Heißt auch stochastischer Raster.'],
-['Vorteile und Nachteile vom FM-Raster?','<b>Plus:</b> kein Moiré, keine Rosetten, fotorealistisch auch auf schlechterem Papier, bessere Details.<br><b>Minus:</b> technische Raster nicht gleichmäßig, gleicher Auftrag mit neuen Platten schwer wiederholbar.'],
-['Was ist ein XM-Raster?','Hybrid aus AM und FM: Mitteltöne AM, Lichter und Tiefen FM.'],
-['Vorteile und Nachteile vom XM-Raster?','<b>Plus:</b> hohe Detailzeichnung, Moiré nicht sichtbar, Lichter und Tiefen stabil und glatt.<br><b>Minus:</b> nicht auf jedem Bedruckstoff, braucht gestrichene Oberfläche.'],
-['Was ist der Unterschied zwischen AM, FM und XM?','<b>AM:</b> Die Größe der Punkte ändert sich.<br><b>FM:</b> Die Anzahl der Punkte ändert sich.<br><b>XM:</b> In der Mitte AM, in Lichtern und Tiefen FM.'],
-['Was heißen die Wörter Amplitude und Frequenz beim Raster?','Amplitude = Größe der Punkte. Frequenz = wie oft ein Punkt kommt, also der Abstand.'],
-['Was bedeutet „FM-Raster 24 µm“?','Jeder Punkt ist 24 µm groß. Eine Rasterweite gibt es bei FM nicht.'],
+['Was ist ein AM-Raster?','Die Abstände der Punkte sind gleich, die Punktgrößen verschieden. Je dunkler, desto größer der Punkt.'],
+['Wofür stehen AM und FM?','AM = amplitudenmoduliert.<br>FM = frequenzmoduliert.'],
+['Was bedeuten Amplitude und Frequenz beim Raster?','Amplitude = Größe der Punkte.<br>Frequenz = wie oft ein Punkt kommt, also der Abstand.'],
+['Was passiert beim AM-Raster, wenn es dunkler wird?','Die Punkte werden größer. Die Abstände bleiben gleich.'],
+['Vorteile vom AM-Raster?','Geringerer Tonwertzuwachs, gleichmäßige Mitteltöne bei technischen Rastern, höhere Prozesssicherheit.'],
+['Nachteile vom AM-Raster?','Moiré und Rosetten beim Übereinanderdruck, weniger Details als FM.'],
+['Warum gilt der AM-Raster als prozesssicher?','Weil sich die ISO-Norm und der PSO auf AM beziehen.'],
+['Zu welcher Belichterauflösung passt der AM-Raster gut?','Zu sehr hoher Auflösung, etwa 2500 dpi. Bei geringer Auflösung gehen Tonwerte oder Details verloren.'],
+['Was ist ein FM-Raster?','Alle Punkte sind gleich groß, die Abstände verschieden. Je dunkler, desto mehr Punkte.'],
+['Was passiert beim FM-Raster, wenn es dunkler wird?','Es kommen mehr Punkte dazu, bis sie sich berühren und zusammenwachsen.'],
+['Welchen anderen Namen hat der FM-Raster und was heißt er?','Stochastischer Raster. Stochastisch heißt zufällig, weil die Punkte zufällig verteilt werden.'],
+['Was bedeutet „FM-Raster 24 µm“?','Jeder Punkt ist 24 µm groß. Eine Rasterweite gibt es beim FM-Raster nicht.'],
+['Vorteile vom FM-Raster?','Kein Moiré, keine Rosetten, plastisch und fotorealistisch auch auf schlechterem Papier, bessere Details als AM.'],
+['Nachteile vom FM-Raster?','Technische Raster lassen sich schlecht gleichmäßig darstellen. Der gleiche Auftrag mit neu gerechneten Platten ist schwer zu wiederholen.'],
+['Was ist ein XM-Raster?','Ein Hybrid aus AM und FM: In den Mitteltönen AM, in den Lichtern und Tiefen geht er fließend in FM über.'],
 ['Ab wann wird der XM-Raster zum FM-Raster und was sind Defektstellen?','Ab einem Schwellenwert, z. B. unter 10 % und über 90 %. Dort werden zufällig Punkte weggelassen. Diese Stellen heißen Defektstellen.'],
-['Was ist ein Moiré?','Ein störendes Muster, wenn sich mehrere Raster überlagern.'],
+['Warum macht der XM-Raster die Punkte in den Lichtern nicht einfach kleiner?','Weil AM-Punkte dort so klein wären, dass sie nicht mehr sicher drucken. Deshalb lässt er lieber einige Punkte weg.'],
+['Vorteile vom XM-Raster?','Hohe Detailzeichnung, Moiré und Rosetten unter der Sichtbarkeitsgrenze, Lichter und Tiefen drucken stabil und wirken glatt.'],
+['Nachteile vom XM-Raster?','Nicht auf allen Bedruckstoffen einsetzbar, braucht eine gestrichene Oberfläche.'],
+['Was ist der Unterschied zwischen AM, FM und XM?','<b>AM:</b> Die Größe der Punkte ändert sich.<br><b>FM:</b> Die Anzahl der Punkte ändert sich.<br><b>XM:</b> In der Mitte AM, in Lichtern und Tiefen FM.'],
+['Welcher Raster zeigt mehr Details: AM oder FM?','FM.'],
+['Welcher Raster geht auch auf schlechterem Papier und welcher braucht gestrichenes?','FM geht auch auf schlechterem Papier. XM braucht gestrichenes, also glatt beschichtetes Papier.'],
+['Was ist ein Moiré?','Ein störendes Muster, das entsteht, wenn sich mehrere Raster überlagern.'],
 ['Was ist Tonwertzuwachs?','Die Punkte werden beim Drucken größer als geplant. Das Bild wird dunkler.'],
-['Welcher Raster geht auch auf schlechterem Papier und welcher braucht gestrichenes?','FM geht auch auf schlechterem Papier. XM braucht gestrichenes, also glatt beschichtetes Papier.']]],
+['Was ist ein Spitzpunkt?','Ein winziger Punkt in sehr hellen Stellen, der leicht wegbricht.'],
+['Bei welchem Raster entstehen Moiré und Rosetten, bei welchem nicht?','AM: Sie können entstehen.<br>FM: nein.<br>XM: Sie liegen unter der Sichtbarkeitsgrenze.']]],
 ['Winkel',[
 ['Wie heißen die vier Rasterwinkel?','Yellow 0°, Cyan 15°, Schwarz 45°, Magenta 75°.'],
+['Welche Farbe hat den Winkel 45°?','Schwarz.'],
+['Welchen Winkel hat Magenta?','75°.'],
+['Welchen Winkel hat Cyan?','15°.'],
 ['Warum werden die Raster gewinkelt?','Damit beim Übereinanderdruck kein störendes Moiré entsteht.'],
+['Was passiert, wenn zwei Raster nur 5° auseinanderliegen?','Es entsteht ein Moiré mit großen Flecken.'],
 ['Wie groß ist der Abstand zwischen Cyan, Schwarz und Magenta?','Jeweils 30°: 15°, 45°, 75°.'],
-['Welche Farbe hat nur 15° Abstand und warum ist das nicht schlimm?','Yellow. Es ist die hellste Farbe, da fällt es am wenigsten auf.'],
-['Welcher Raster hat keine Winkel?','Der FM-Raster, weil seine Punkte zufällig verteilt sind. AM und XM haben Winkel.']]],
+['Welche Farbe liegt nur 15° neben einer anderen und warum ist das nicht schlimm?','Yellow liegt 15° neben Cyan. Yellow ist die hellste Farbe, da fällt ein Muster am wenigsten auf.'],
+['Nach wie viel Grad sieht ein Raster wieder gleich aus?','Nach 90°. Deshalb reicht der Platz nicht für vier Farben mit je 30° Abstand.'],
+['Welcher Raster hat keine Winkel?','Der FM-Raster, weil seine Punkte zufällig verteilt sind. AM und XM haben Winkel.'],
+['Wer stellt die Raster in den richtigen Winkel?','Der RIP.'],
+['Was ist eine Rosette?','Ein kleines Kreismuster aus den Punkten der vier Farben. Bei 30° Abstand sieht man nur kleine, ruhige Rosetten.']]],
 ['RIP und Bitmap',[
 ['Wofür steht RIP?','Raster Image Processor.'],
-['Was macht ein RIP?','Er rechnet Text, Bilder und Grafiken in eine Bitmap um, mit der der Belichter arbeiten kann. Dabei trennt er auch die Farben und stellt die Raster in den richtigen Winkel.'],
+['Was macht ein RIP?','Er rechnet Text, Bilder und Grafiken in eine Bitmap um, mit der der Belichter arbeiten kann.'],
+['Warum braucht der Belichter einen RIP?','Der Belichter kann nur mit einer Bitmap arbeiten, also mit Laser an oder aus.'],
 ['Welche Daten braucht der RIP?','<b>Inhaltsdaten:</b> die PDF- oder PostScript-Seiten.<br><b>Steuerdaten:</b> wo Seiten und Kontrollelemente hinkommen.'],
+['Nenne vier Aufgaben des RIP.','In eine Bitmap umrechnen, Farben trennen (Farbseparation), Raster zuordnen und winkeln, Trapping, OPI. Vier davon reichen.'],
+['Was ist Farbseparation?','Die Farben werden in C, M, Y und K getrennt.'],
+['Was ist Trapping?','Überfüllung: Farben überlappen am Rand ein kleines Stück, damit kein weißer Spalt entsteht.'],
+['Was macht der RIP bei OPI?','Er tauscht grobe Bilder gegen die feinen Originale.'],
+['In welchen Geräten ist der RIP schon eingebaut?','In Laser- und Tintenstrahldruckern.'],
+['Was ist das Ziel der 3 Module im RIP?','Aus Halbton-, Strich- und Textvorlagen eine 1-Bit-Bitmap zu machen, also reines Schwarz und Weiß.'],
 ['Wie heißen die 3 Module im RIP, in der richtigen Reihenfolge?','1. Interpreter, 2. Rendern, 3. Screening (Halftoning).'],
-['Was macht der Interpreter?','Er liest die PS- oder PDF-Datei, zerlegt Grafiken in Linien, Dreiecke und Polygone und erstellt die Display List.'],
-['Was passiert beim Rendern?','Aus den Formen werden Pixel, und sie werden gefüllt. Falls nötig, werden Farben getrennt und umgewandelt.'],
-['Was passiert beim Screening?','Es wird gerastert: Aus Grauwerten wird reines Schwarz und Weiß.'],
-['Was ist eine Bitmap?','Eine Karte, auf der für jedes Rel 1 oder 0 steht. 1 = Laser an, 0 = Laser aus.'],
-['Wie entsteht die Bitmap-Datei?','Der RIP vergleicht den Tonwert mit dem Schwellwert von jedem Rel. Größer oder gleich: 1, belichten. Kleiner: 0, nicht belichten.'],
+['Was macht der Interpreter?','Er liest die PS- oder PDF-Datei, rechnet Pixelbilder auf die Ausgabeauflösung um, zerlegt Grafiken in einfache Formen und erstellt die Display List.'],
+['In welche Formen zerlegt der Interpreter die Grafiken?','In Linien, Dreiecke und Polygone.'],
+['Was heißt „parsen“?','Die Datei nach Schlüsselwörtern durchsuchen. Das macht der Interpreter.'],
+['Was passiert beim Rendern?','Aus den Formen werden Pixeldaten und sie werden gefüllt. Falls nötig, werden Farben getrennt und umgewandelt.'],
+['Was passiert beim Screening?','Es wird gerastert: Die Grauwerte werden in reines Schwarz und Weiß umgewandelt.'],
+['Wie heißt das Screening noch?','Halftoning.'],
+['Was heißt Bitmap?','Bit = 1 oder 0. Map = Landkarte. Eine Karte, auf der für jedes Rel 1 oder 0 steht.'],
+['Was bedeuten 1 und 0 in der Bitmap?','1 = Laser an, Rel wird belichtet.<br>0 = Laser aus, Rel bleibt frei.'],
+['Was ist ein Schwellwert?','Eine feste Zahl, die jedes Rel in der Rasterzelle hat.'],
+['Wie entsteht die Bitmap-Datei?','Der RIP vergleicht den Tonwert mit dem Schwellwert von jedem Rel. Größer oder gleich: 1, belichten. Kleiner: 0, nicht belichten. So geht es Zelle für Zelle.'],
 ['Wie viele Bitmaps entstehen bei C, M, Y und K?','Vier, für jede Farbe eine eigene.'],
-['Eine Zelle hat 5 · 5 Rels mit den Schwellwerten 1 bis 25. Der Tonwert ist 10. Wie viele Rels werden belichtet und wie viel Prozent sind das?','10 Rels, nämlich alle mit Schwellwert 1 bis 10.<br>10 : 25 = 0,4 = <b>40 %</b>']]],
-['Formeln und Rechnen',[
-['Formel für die Rasterzelle und für die Tonwerte N (A in dpi, R in l/cm)?',`m = n = ${fr('A','2,54 · R')}<br>N = m · n + 1`],
-['Formel für die Tonwertstufen?',`${q(fr('Auflösung','Rasterweite'))} + 1`],
-['Formel für die Rasterweite?',fr('Auflösung',rt('Tonwertstufen'))],
-['Formel für die Auflösung?',`Rasterweite · ${rt('Tonwertstufen')}`],
-['Wofür steht das + 1 bei den Tonwertstufen?','Für Weiß, also Tonwertstufe 0: Kein einziges Rel ist belichtet.'],
-['Wann musst du beim Rechnen runden?','Sofort nach dem Teilen oder nach der Wurzel, auf eine ganze Zahl. Erst dann weiterrechnen.'],
-['Was tust du, wenn dpi und l/cm in einer Aufgabe stehen?','Zuerst auf gleiche Einheiten bringen. Von l/cm zu lpi: mal 2,54. Von lpi zu l/cm: geteilt durch 2,54.'],
-['Rechne: 2540 dpi, 60 l/cm. Wie viele Tonwertstufen?','60 · 2,54 = 152,4 ≈ 152 lpi<br>2540 : 152 = 16,7… ≈ 17<br>17² + 1 = <b>290 Tonwertstufen</b>'],
-['Rechne: 2400 dpi, 150 Tonwertstufen. Welche Rasterweite?',`${rt('150')} = 12,2… ≈ 12<br>2400 : 12 = <b>200 lpi</b>`],
-['Rechne: 60 l/cm, 256 Tonwertstufen. Welche Auflösung in dpi?',`${rt('256')} = 16<br>60 · 16 = 960 pro cm<br>960 · 2,54 = 2438,4 ≈ <b>2438 dpi</b>`],
-['Rechne: A = 2540 dpi, R = 50 l/cm. Wie groß ist die Rasterzelle und wie viele Tonwerte gibt es?','2,54 · 50 = 127<br>2540 : 127 = 20, also 20 · 20 Rels<br>N = 20 · 20 + 1 = <b>401 Tonwerte</b>']]]];
-const F=FG.flatMap(g=>g[1]);let fn=0;
-const abfrage=`<h2>Abfrage</h2><p>${F.length} Fragen. Erst selbst antworten, dann antippen.</p><div class="opt"><button id="qA">Alle zeigen</button><button id="qZ">Alle zudecken</button></div>
-<div class="opt">${FG.map(([t],i)=>`<button data-g="${i}">${t}</button>`).join('')}</div>
-${FG.map(([t,l],i)=>`<div class="k" id="qg${i}"><h3>${t}</h3>${l.map(([f])=>`<div class="q"><p>${fn+1}. ${f}</p><button data-i="${fn++}">Antwort zeigen</button></div>`).join('')}</div>`).join('')}`;
+['Warum wird jeder Rasterpunkt aus gleich großen Dots zusammengesetzt?','Weil der Belichter keine verschieden großen Punkte schreiben kann, nur gleich große Dots.'],
+['Wo können beim Rastern Tonwerte verloren gehen?','Ein 8-Bit-Bild hat 256 Tonwerte. Kann die Rasterzelle weniger darstellen, muss der RIP umrechnen und Tonwerte fallen weg.']]],
+['Rasterzelle rechnen',[
+['Formel für die Breite der Rasterzelle (A in dpi, R in l/cm)?',`m = n = ${fr('A','2,54 · R')}`],
+['Formel für die Anzahl der Tonwerte N?','N = m · n + 1'],
+['Was bedeuten m und n?','m = Spalten, n = Zeilen. So viele Rels ist die Zelle breit und hoch.'],
+['Wofür steht das + 1 bei N = m · n + 1?','Für Weiß, also 0 %: Kein einziges Rel ist belichtet.'],
+['Warum steht in der Formel 2,54?','Weil 1 Inch = 2,54 cm ist. Die Auflösung ist in dpi, die Rasterweite in l/cm.'],
+['Eine Rasterzelle hat 5 · 5 Rels. Wie viele Rels und wie viele Tonwerte sind das?','25 Rels.<br>25 + 1 = <b>26 Tonwerte</b>'],
+['Rasterzelle 5 · 5: Wie viele Rels sind bei 20 % und bei 100 % belichtet?','20 %: 0,2 · 25 = <b>5 Rels</b><br>100 %: <b>alle 25 Rels</b>'],
+['Rasterzelle 5 · 5: Wie viele Rels sind bei 60 % belichtet?','0,6 · 25 = <b>15 Rels</b>'],
+['Rasterzelle 4 · 4: Wie viele Tonwerte gibt es und wie viele Rels sind bei 25 % belichtet?','4 · 4 + 1 = <b>17 Tonwerte</b><br>0,25 · 16 = <b>4 Rels</b>'],
+['Wo fängt die Belichtung in der Zelle beim AM-Raster an und wie ist es beim FM-Raster?','AM: von der Mitte aus.<br>FM: zufällig (stochastisch) verteilt. Die Anzahl der Rels ist aber gleich.'],
+['In der Zelle stehen die Schwellwerte 1 bis 25. Der Tonwert ist 8. Welche Rels werden belichtet und wie viel Prozent sind das?','Alle Rels mit Schwellwert 1 bis 8.<br>8 : 25 = 0,32 = <b>32 %</b>'],
+['30er Raster, m = n = 5. Welche Belichterauflösung in dpi?','30 · 5 = 150 Rels pro cm<br>150 · 2,54 = <b>381 dpi</b>'],
+['40er Raster, m = n = 5. Welche Belichterauflösung in dpi?','40 · 5 = 200 Rels pro cm<br>200 · 2,54 = <b>508 dpi</b>'],
+['762 dpi, m = n = 5. Welche Rasterweite in l/cm?','762 : 2,54 = 300 Rels pro cm<br>300 : 5 = <b>60 l/cm</b>'],
+['1016 dpi, m = n = 8. Welche Rasterweite in l/cm?','1016 : 2,54 = 400 Rels pro cm<br>400 : 8 = <b>50 l/cm</b>'],
+['1524 dpi, 60 l/cm. Wie groß ist die Zelle und wie viele Tonwerte gibt es?','2,54 · 60 = 152,4<br>1524 : 152,4 = 10, also 10 · 10 Rels<br>N = 10 · 10 + 1 = <b>101 Tonwerte</b>'],
+['2540 dpi, 50 l/cm. Wie groß ist die Zelle und wie viele Tonwerte gibt es?','2,54 · 50 = 127<br>2540 : 127 = 20, also 20 · 20 Rels<br>N = 20 · 20 + 1 = <b>401 Tonwerte</b>'],
+['Warum ist ein 60er Raster mit nur 762 dpi in der Praxis nicht umsetzbar?','Die Zelle hat nur 5 · 5 Rels. Das sind viel zu wenig Tonstufen (26), und die Auflösung ist zu gering.']]]];
+const F=FG.flatMap((g,gi)=>g[1].map(x=>[x[0],x[1],gi]));
+const abfrage=`<h2>Abfrage</h2><p>${F.length} Fragen. Erst selbst antworten, dann antippen.</p>
+<div class="opt"><button id="qM" aria-pressed="false">Zufällig mischen</button><button id="qT" aria-pressed="true">Nach Themen</button></div>
+<div class="opt"><button id="qA">Alle zeigen</button><button id="qZ">Alle zudecken</button></div>
+<div class="opt" id="qS">${FG.map(([t],i)=>`<button data-g="${i}">${t}</button>`).join('')}</div>
+<div id="qL"></div>`;
 
 // ---------- Seite aufbauen ----------
-const TABS=[['grundlagen','Grundlagen',grund],['arten','AM, FM, XM',arten],['winkel','Winkel',winkel],['rip','RIP und Bitmap',rip],['formeln','Formeln',formeln],['abfrage','Abfrage',abfrage]];
+const TABS=[['grundlagen','Grundlagen',grund],['arten','AM, FM, XM',arten],['winkel','Winkel',winkel],['rip','RIP und Bitmap',rip],['abfrage','Abfrage',abfrage]];
 const $=i=>document.getElementById(i);
 $('app').innerHTML=TABS.map(([i,,h])=>`<section id="s-${i}" >${h}</section>`).join('');
-$('tabs').innerHTML=LT.map(([i,n])=>`<a href="${i=='rechnen'?'rechnen.html':'#'+i}" data-t="${i}">${n}</a>`).join('');
+$('tabs').innerHTML=LT.map(([i,n])=>`<a href="#${i}" data-t="${i}">${n}</a>`).join('');
 function zeige(t){if(!TABS.some(x=>x[0]==t))t='grundlagen';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));document.querySelectorAll('#tabs a').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
-const ort=()=>{const t=location.hash.slice(1);if(t=='rechnen')return location.replace('rechnen.html');zeige(t);scrollTo(0,0)};onhashchange=ort;ort();
+const ort=()=>{const t=location.hash.slice(1);zeige(t);scrollTo(0,0)};onhashchange=ort;ort();
 const merk=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 function lang(l){document.body.classList.toggle('kurz',!l);$('bK').setAttribute('aria-pressed',!l);$('bL').setAttribute('aria-pressed',l);merk('rlang',l?1:0)}
 $('bK').onclick=()=>lang(false);$('bL').onclick=()=>lang(true);if(merk('rlang')=='1')lang(true);
 function hell(h){document.body.classList.toggle('dark',!h);$('bH').textContent=h?'Dunkel':'Hell';merk('rth',h?'l':'d')}
 $('bH').onclick=()=>hell(document.body.classList.contains('dark'));if(merk('rth')=='l')hell(true);
-const qb=[...document.querySelectorAll('.q button')];
+let qOrd=null;
+const qh=(i,n)=>`<div class="q"><p>${n+1}. ${F[i][0]}${qOrd?`<span class="qt">${FG[F[i][2]][0]}</span>`:''}</p><button data-i="${i}">Antwort zeigen</button></div>`;
 const qs=(b,o)=>{b.classList.toggle('offen',o);b.innerHTML=o?F[b.dataset.i][1]:'Antwort zeigen'};
-qb.forEach(b=>b.onclick=()=>qs(b,!b.classList.contains('offen')));
+function qRender(){
+ $('qL').innerHTML=qOrd?`<div class="k">${qOrd.map((i,n)=>qh(i,n)).join('')}</div>`
+  :FG.map(([t],g)=>`<div class="k" id="qg${g}"><h3>${t}</h3>${F.map((x,i)=>i).filter(i=>F[i][2]==g).map(i=>qh(i,i)).join('')}</div>`).join('');
+ $('qS').style.display=qOrd?'none':'';$('qM').setAttribute('aria-pressed',!!qOrd);$('qT').setAttribute('aria-pressed',!qOrd);$('qM').textContent=qOrd?'Neu mischen':'Zufällig mischen';
+ document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>qs(b,!b.classList.contains('offen')))}
+$('qM').onclick=()=>{qOrd=F.map((x,i)=>i);for(let i=qOrd.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qOrd[i],qOrd[j]]=[qOrd[j],qOrd[i]]}qRender()};
+$('qT').onclick=()=>{qOrd=null;qRender()};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>$('qg'+b.dataset.g).scrollIntoView());
-$('qA').onclick=()=>qb.forEach(b=>qs(b,true));$('qZ').onclick=()=>qb.forEach(b=>qs(b,false));
+$('qA').onclick=()=>document.querySelectorAll('.q button').forEach(b=>qs(b,true));$('qZ').onclick=()=>document.querySelectorAll('.q button').forEach(b=>qs(b,false));
+qRender();
 
 // ---------- Raster zeichnen ----------
 const PAP='#e9e9ee',TIN='#1d1d24';

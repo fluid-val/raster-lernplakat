@@ -5,13 +5,179 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Raster – Übungsblätter</title>
-<link rel="stylesheet" href="blatt.css?6">
+<style>
+:root{--bg:#e6e6ea;--paper:#fafafc;--soft:#eeeef3;--ink:#1d1d24;--mut:#5d5d69;--line:#d2d2db;--aufl:#2560b8;--rw:#a35a00;--zb:#1b7a43;--tw:#7a3fb0;--res:#dff0e4;--resl:#1b7a43;--nr:#f3f1e6;--nrl:#a89a5c;--rot:#b3262f;--rotb:#fbecec;--an:#c9326a}
+body.dark{--bg:#1b1c21;--paper:#25262d;--soft:#2d2e36;--ink:#e3e3ea;--mut:#a8a8b6;--line:#3d3e49;--aufl:#7fb0fa;--rw:#f0ad62;--zb:#74d093;--tw:#c9a2f5;--res:#23392b;--resl:#5cbb7c;--nr:#2b2b2a;--nrl:#8d8455;--rot:#f08a8f;--rotb:#3a2628;--an:#e0457b;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg a{font-size:16px;font-weight:600;color:var(--mut);text-decoration:none;border-radius:7px;padding:6px 16px}
+.seg a[aria-current]{background:#c9326a;color:#fff}
+.reiter{display:flex;flex-wrap:wrap;gap:6px}
+.reiter a{font-size:15px;color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 11px}
+.reiter a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:760px){.bar{top:-58px}.seg{width:100%}.seg a{flex:1;text-align:center}}
+main{max-width:1020px;margin:auto;padding:20px 16px 80px}
+section{display:none}section.on{display:block}
+h1{font-size:28px;line-height:1.2;margin:8px 0 4px}
+h2{font-size:22px;margin:0 0 10px}
+h4{font-size:17px;margin:0 0 4px}
+p{margin:6px 0}
+.sub{color:var(--mut)}
+.k{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.ori img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+.ori a{font-size:14px;color:var(--mut)}
+.rot{background:var(--rotb);border-left:4px solid var(--rot);border-radius:6px;padding:10px 14px;margin:0 0 16px}
+.rot b{color:var(--rot)}
+.task{font-size:19px;margin:0 0 6px}
+.nrb{display:inline-block;background:#c9326a;color:#fff;border-radius:20px;padding:0 12px;margin-right:6px;font-weight:700}
+.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.no{width:30px;height:30px;border:1.5px solid var(--mut);border-radius:50%;display:grid;place-items:center;font-size:15px}
+.m{font-size:20px;line-height:1.8}
+.why{color:var(--mut);font-size:16px;margin:4px 0 0}
+.nr{border:1.5px dashed var(--nrl);background:var(--nr);border-radius:8px;padding:8px 14px;font-size:16px;margin:10px 0 0;display:inline-block}
+.nr b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.erg{margin-top:18px;background:var(--res);border:2px solid var(--resl);border-radius:8px;padding:12px 16px;font-size:20px}
+.erg b{display:block;font-size:14px;font-weight:600;color:var(--resl)}
+.hin{margin-top:14px;border:1.5px solid var(--line);border-radius:8px;padding:12px 16px}
+.hin>b{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+.merk{margin-top:14px;background:var(--soft);border-radius:8px;padding:10px 14px;font-size:16px}
+.a{color:var(--aufl)}.r{color:var(--rw)}.z{color:var(--zb)}.t{color:var(--tw)}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.35;margin:0 4px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px 3px}.fr>span:last-child{padding:3px 6px 0}
+.zelle{display:grid;grid-template-columns:repeat(var(--m),1fr);width:min(100%,calc(var(--m) * 52px));border:2.5px solid var(--ink);margin:8px 0}
+.zelle span{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);font-size:clamp(13px,3.6vw,20px);font-variant-numeric:tabular-nums;transition:background .15s}
+.zelle span.an{background:var(--an);color:#fff;border-color:var(--an)}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.opt button,.los{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.los{display:block;width:100%;text-align:left;color:var(--aufl);background:var(--soft);border:0;padding:11px 15px;margin-top:12px}
+.lsg{display:none;margin-top:4px}.lsg.auf{display:block}
+.frag{margin:0}.frag li{margin:6px 0}
+@media(max-width:760px){.two{grid-template-columns:1fr}.k{padding:18px 15px}.m{font-size:18px}h1{font-size:24px}}
+@media print{.bar,.opt,.los{display:none}section{display:block}}
+</style>
 </head>
-<body class="dark" data-s="uebungen">
-<nav class="bar"><div class="seg"><a href="./">Lernen</a><a href="uebungen.html" aria-current="page">Übungsblätter</a></div><div class="reiter" id="tabs"></div></nav>
-<main id="app"></main>
-<dialog id="dlg"><header><b id="dT"></b><button id="dX">Schließen</button></header><div id="dB"></div></dialog>
-<script src="reiter.js?6"></script>
-<script src="blatt.js?6"></script>
+<body class="dark">
+<nav class="bar"><div class="seg"><a href="./">Lernen</a><a href="uebungen.html" aria-current="page">Übungsblätter</a></div><div class="reiter" id="tabs"><a href="#vor" data-t="vor">Vorgerechnet</a><a href="#ueben" data-t="ueben">Selbst üben</a></div></nav>
+<main>
+
+<section id="s-vor">
+<h1>Übungen_Raster_DRV1_26_2</h1>
+<p class="sub">Dein Blatt, Schritt für Schritt vorgerechnet.</p>
+<div class="k two">
+ <div class="ori"><img src="blatt/raster26.webp" alt="Originalblatt Übungen_Raster_DRV1_26_2" width="1500" height="1800"><a href="blatt/raster26.webp" target="_blank">Blatt groß öffnen</a></div>
+ <div>
+  <div class="rot"><b>Steht auf dem Blatt:</b> Alle Beispiele sind Rechenbeispiele. Sie müssen nicht zur Praxis passen, sie sollen nur den Rechenweg zeigen.</div>
+  <h4>Die Rasterzelle vom Blatt</h4>
+  <p class="sub">Tipp auf einen Prozentwert. Rot = belichtet.</p>
+  <div class="zelle" id="z0" style="--m:5"></div>
+  <div class="opt" id="p0"></div>
+  <p id="t0"></p>
+ </div>
+</div>
+
+<div class="k">
+ <p class="task"><span class="nrb">a)</span> Gegeben ist die Rasterzelle. Welche Werte sind ablesbar?</p>
+ <div class="st"><div class="no">1</div><div><h4>m und n ablesen</h4><div class="m">m = n = 5</div><p class="why">Zähl die Zeilen und die Spalten. Es sind jeweils 5. m = Spalten, n = Zeilen.</p></div></div>
+ <div class="st"><div class="no">2</div><div><h4>Rels in der Zelle zählen</h4><div class="m">5 · 5 = 25 Rels</div><p class="why">Jedes Kästchen ist ein Rel.</p></div></div>
+ <div class="st"><div class="no">3</div><div><h4>Darstellbare Tonwerte</h4><div class="m"><span class="t">N</span> = 25 + 1 = <span class="t">26 Tonwerte</span></div><p class="why">Anzahl Rels + 1. Das + 1 ist der Tonwert 0 %: kein einziges Rel belichtet, also Weiß.</p></div></div>
+ <div class="st"><div class="no">4</div><div><h4>Prozent in Rels umrechnen</h4>
+  <div class="m">20 %: 0,2 · 25 = 5 Rels<br>50 %: 0,5 · 25 = 12,5 → 12 Rels<br>100 %: 25 Rels<br>0 %: 0 Rels</div>
+  <p class="why">Rels = Prozent · Anzahl Rels. Halbe Rels gibt es nicht. Deshalb schreibt das Blatt bei 50 % „12 Rels“.</p>
+  <div class="nr"><b>Nebenrechnung</b>20 % = 20 : 100 = 0,2</div></div></div>
+ <div class="st"><div class="no">5</div><div><h4>Welche Rels werden belichtet?</h4><p>Belichtet werden die Felder mit den kleinsten Zahlen: Bei 20 % sind es die Felder 1 bis 5. Probier es oben an der Zelle aus.</p>
+  <p class="why"><b>AM-Raster:</b> von der Mitte aus. Die 1 steht in der Mitte, die Zahlen werden nach außen größer. So wächst ein runder Punkt.<br><b>FM-Raster:</b> stochastisch, also zufällig verteilt. Die Anzahl der Rels ist aber gleich.</p></div></div>
+ <div class="erg"><b>Ergebnis</b>m = n = 5, also 25 Rels und 26 Tonwerte</div>
+ <div class="hin"><b>So schreibst du es in der Arbeit hin</b><div class="m">m = n = 5 (Zeilen und Spalten)<br>Darstellbare Tonwerte: 25 + 1 = 26<br>20 %: 5 Rels, 50 %: 12 Rels, 100 %: 25 Rels, 0 %: 0 Rels<br>AM von der Mitte aus, FM stochastisch, Anzahl gleich.</div></div>
+</div>
+
+<div class="k">
+ <p class="task"><span class="nrb">b)</span> Für einen 30er Raster (30 l/cm) wird welche Belichterauflösung benötigt (m = n = 5)?</p>
+ <div class="st"><div class="no">1</div><div><h4>Was ist gegeben, was gesucht?</h4><div class="m"><span class="r">Rasterweite 30 l/cm</span>, m = 5, gesucht: <span class="a">Auflösung in dpi</span></div><p class="why">30er Raster = 30 Rasterzellen auf 1 cm.</p></div></div>
+ <div class="st"><div class="no">2</div><div><h4>Rels pro cm ausrechnen</h4><div class="m"><span class="r">30</span> · 5 = <span class="a">150 Rels pro cm</span></div><p class="why">Auf 1 cm liegen 30 Zellen nebeneinander. Jede Zelle ist 5 Rels breit. Also braucht der Belichter 150 Rels pro cm (das Blatt schreibt „dots/cm“).</p></div></div>
+ <div class="st"><div class="no">3</div><div><h4>In dpi umrechnen</h4><div class="m">150 · 2,54 = <span class="a">381 dpi</span></div><p class="why">dpi heißt pro Inch. 1 Inch = 2,54 cm, also mal 2,54.</p></div></div>
+ <div class="erg"><b>Ergebnis</b>Belichterauflösung 381 dpi</div>
+ <div class="hin"><b>So schreibst du es in der Arbeit hin</b><div class="m">30 l/cm · 5 = 150 dots/cm<br>150 · 2,54 = 381 dpi</div></div>
+ <div class="merk"><b>Kurz:</b> Rasterweite · m · 2,54 = Auflösung in dpi</div>
+</div>
+
+<div class="k">
+ <p class="task"><span class="nrb">c)</span> Ihr Belichter hat eine Auflösung von 762 dpi. Welche theoretische Rasterweite in l/cm stellt die Zelle dann dar?</p>
+ <div class="st"><div class="no">1</div><div><h4>Was ist gegeben, was gesucht?</h4><div class="m"><span class="a">Auflösung 762 dpi</span>, m = 5, gesucht: <span class="r">Rasterweite in l/cm</span></div><p class="why">Das ist b) rückwärts.</p></div></div>
+ <div class="st"><div class="no">2</div><div><h4>dpi in Rels pro cm umrechnen</h4><div class="m">762 : 2,54 = <span class="a">300 Rels pro cm</span></div><p class="why">Von Inch zu cm: geteilt durch 2,54.</p></div></div>
+ <div class="st"><div class="no">3</div><div><h4>Durch die Zellenbreite teilen</h4><div class="m">300 : 5 = <span class="r">60 l/cm</span></div><p class="why">Jede Zelle ist 5 Rels breit. 300 Rels pro cm reichen also für 60 Zellen pro cm.</p></div></div>
+ <div class="erg"><b>Ergebnis</b>Theoretisch ein 60er Raster (60 l/cm)</div>
+ <div class="hin"><b>So schreibst du es in der Arbeit hin</b><div class="m">762 dpi : 2,54 = 300 d/cm<br>300 : 5 = 60 l/cm, also theoretisch ein 60er Raster.</div><p>In der Praxis nicht umsetzbar, weil es viel zu wenig Tonstufen sind (nur 26) und die Auflösung zu gering ist.</p></div>
+ <div class="merk"><b>Kurz:</b> Auflösung in dpi : 2,54 : m = Rasterweite in l/cm</div>
+</div>
+</section>
+
+<section id="s-ueben">
+<h1>Selbst üben</h1>
+<p class="sub">Dieselben Aufgaben wie auf dem Blatt, aber mit neuen Zahlen. Erst auf Papier rechnen, dann die Lösung aufdecken.</p>
+<div class="opt"><button id="neu">Neue Zahlen</button><button id="alleAuf">Alle Lösungen zeigen</button><button id="alleZu">Alle zudecken</button></div>
+<div id="blatt"></div>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i),de=x=>String(x).replace('.',',');
+try{if(localStorage.getItem('rth')=='l')document.body.classList.remove('dark')}catch(e){}
+// Reiter
+function ort(){const t=location.hash.slice(1)=='ueben'?'ueben':'vor';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));scrollTo(0,0)}
+onhashchange=ort;ort();
+
+// Rasterzelle zeichnen: z = Schwellwerte, k = so viele Rels belichtet
+const zelle=(el,z,k)=>{el.style.setProperty('--m',Math.sqrt(z.length));el.innerHTML=z.map(v=>`<span${v<=k?' class="an"':''}>${v}</span>`).join('')};
+
+// Zelle vom Blatt
+const Z0=[23,19,11,15,24,21,7,5,9,17,12,4,1,2,13,16,8,3,6,20,25,14,10,18,22];
+const P0=[0,20,50,100];
+function zeig0(p){const k=Math.floor(p*25/100);zelle($('z0'),Z0,k);
+ document.querySelectorAll('#p0 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p));
+ $('t0').innerHTML=`<b>${p} %:</b> ${de(p/100)} · 25 = ${de(p*25/100)}${k*100!=p*25?' → '+k:''} Rels. ${k?`Belichtet: Felder 1 bis ${k}.`:'Nichts wird belichtet, das ist Weiß.'}`}
+$('p0').innerHTML=P0.map(p=>`<button data-p="${p}">${p} %</button>`).join('');
+document.querySelectorAll('#p0 button').forEach(b=>b.onclick=()=>zeig0(+b.dataset.p));zeig0(20);
+
+// Neue Zahlen. Je Zellengröße: Prozentwerte mit ganzen Rels, Rasterweiten mit ganzen dpi
+const MS=[[4,[25,50,75],[25,50,75]],[5,[20,40,60,80],[20,30,40,50,60,70,80]],[6,[25,50,75],[25,50,75]],[8,[25,50,75],[25,50,75]],[10,[10,20,30,40,60,70,80,90],[20,25,30,35,40,45,50,55,60,65,70,75,80]]];
+const zu=a=>a[Math.floor(Math.random()*a.length)];
+function mische(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// AM: kleine Zahlen in der Mitte, nach außen größer
+function amZelle(m){const c=(m-1)/2,f=[];for(let y=0;y<m;y++)for(let x=0;x<m;x++)f.push({i:y*m+x,d:Math.hypot(x-c,y-c)+Math.random()*.35});
+ const z=Array(m*m);f.sort((a,b)=>a.d-b.d).forEach((o,n)=>z[o.i]=n+1);return z}
+const los=()=>`<button class="los">Lösung zeigen</button>`;
+function blatt(){
+ const [m,PS,RS]=zu(MS),N=m*m,z=amZelle(m),[p1,p2]=mische(PS).slice(0,2).sort((a,b)=>a-b),k1=p1*N/100,k2=p2*N/100;
+ const R=zu(RS),R2=zu(RS.filter(x=>x!=R)),dpcm=R*m,A=Math.round(dpcm*2.54),A2=Math.round(R2*m*2.54);
+ $('blatt').innerHTML=`<div class="k"><h2>Gegeben ist diese Rasterzelle:</h2><div class="zelle" id="zu" style="--m:${m}"></div></div>
+ <div class="k"><p class="task"><span class="nrb">a)</span> Welche Werte sind ablesbar?</p><ol class="frag"><li>Wie groß sind m und n?</li><li>Wie viele Tonwerte sind darstellbar?</li><li>Wie viele Rels werden bei ${p1} % und bei ${p2} % belichtet, und welche Felder sind es?</li><li>Wie wäre es beim FM-Raster?</li></ol>${los()}
+ <div class="lsg"><div class="st"><div class="no">1</div><div><div class="m">m = n = ${m}</div><p class="why">${m} Zeilen und ${m} Spalten.</p></div></div>
+ <div class="st"><div class="no">2</div><div><div class="m">${m} · ${m} = ${N} Rels<br><span class="t">N</span> = ${N} + 1 = <span class="t">${N+1} Tonwerte</span></div></div></div>
+ <div class="st"><div class="no">3</div><div><div class="m">${p1} %: ${de(p1/100)} · ${N} = ${k1} Rels<br>${p2} %: ${de(p2/100)} · ${N} = ${k2} Rels</div><p class="why">Belichtet werden die Felder 1 bis ${k1} und 1 bis ${k2}. Hier ${p1} %:</p><div class="zelle" id="zl" style="--m:${m}"></div></div></div>
+ <div class="st"><div class="no">4</div><div><p>Beim FM-Raster werden genauso viele Rels belichtet, aber zufällig verteilt statt von der Mitte aus.</p></div></div>
+ <div class="erg"><b>Ergebnis</b>m = n = ${m}, ${N+1} Tonwerte, ${p1} % = ${k1} Rels, ${p2} % = ${k2} Rels</div></div></div>
+ <div class="k"><p class="task"><span class="nrb">b)</span> Für einen ${R}er Raster (${R} l/cm) wird welche Belichterauflösung in dpi benötigt (m = n = ${m})?</p>${los()}
+ <div class="lsg"><div class="st"><div class="no">1</div><div><div class="m"><span class="r">${R}</span> · ${m} = <span class="a">${dpcm} Rels pro cm</span></div></div></div>
+ <div class="st"><div class="no">2</div><div><div class="m">${dpcm} · 2,54 = <span class="a">${A} dpi</span></div></div></div>
+ <div class="erg"><b>Ergebnis</b>Belichterauflösung ${A} dpi</div></div></div>
+ <div class="k"><p class="task"><span class="nrb">c)</span> Ihr Belichter hat eine Auflösung von ${A2} dpi. Welche theoretische Rasterweite in l/cm stellt die Zelle dann dar?</p>${los()}
+ <div class="lsg"><div class="st"><div class="no">1</div><div><div class="m">${A2} : 2,54 = <span class="a">${R2*m} Rels pro cm</span></div></div></div>
+ <div class="st"><div class="no">2</div><div><div class="m">${R2*m} : ${m} = <span class="r">${R2} l/cm</span></div></div></div>
+ <div class="erg"><b>Ergebnis</b>Theoretisch ein ${R2}er Raster (${R2} l/cm)</div></div></div>`;
+ zelle($('zu'),z,0);zelle($('zl'),z,k1);
+ document.querySelectorAll('.los').forEach(b=>b.onclick=()=>auf(b,!b.nextElementSibling.classList.contains('auf')))}
+const auf=(b,o)=>{b.nextElementSibling.classList.toggle('auf',o);b.textContent=o?'Lösung zudecken':'Lösung zeigen'};
+$('neu').onclick=()=>{blatt();$('blatt').scrollIntoView()};
+$('alleAuf').onclick=()=>document.querySelectorAll('.los').forEach(b=>auf(b,true));
+$('alleZu').onclick=()=>document.querySelectorAll('.los').forEach(b=>auf(b,false));
+blatt();
+</script>
 </body>
 </html>
